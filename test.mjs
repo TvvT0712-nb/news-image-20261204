@@ -1,4 +1,4 @@
-// Tests for news-image-20261204 main.ts
+// Tests for news-image-20261204 v3 (main.ts copy script + src/page.html)
 // Run: node --test test.mjs   (from this directory)
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,152 +8,212 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
-// main.ts is TypeScript; Node 22 runs it directly. Import its exports via a
-// small loader: use `node --experimental-strip-types` implicitly (Node 22.22
-// strips types for .ts by default).
-const { crc32, textWidth, wrapText, encodePng, Canvas, glyphFor, STORY_COUNT, LEADS, SMALLS, BRIEFS, NUMBERS, DATE_CHECK_L1, DATE_CHECK_L2 } = await import("./main.ts");
+const ROOT = process.cwd();
+const PAGE = readFileSync(join(ROOT, "src", "page.html"), "utf8");
+const MAIN_TS = readFileSync(join(ROOT, "main.ts"), "utf8");
+const ENTRY = readFileSync(join(ROOT, "entry.png"));
+const README = readFileSync(join(ROOT, "README.md"), "utf8");
 
-test("crc32 matches the standard check value", () => {
-  const data = new TextEncoder().encode("123456789");
-  assert.equal(crc32(data), 0xcbf43926);
-});
+function crc32(data) {
+  let table = crc32.table;
+  if (!table) {
+    table = crc32.table = [];
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table.push(c >>> 0);
+    }
+  }
+  let c = 0xffffffff;
+  for (let i = 0; i < data.length; i++) c = table[(c ^ data[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
 
-test("textWidth measures 6 units per char at scale 1, minus trailing advance", () => {
-  assert.equal(textWidth("A", 1), 5);
-  assert.equal(textWidth("AB", 1), 11);
-  assert.equal(textWidth("HELLO", 2), 5 * 12 - 2);
-  assert.equal(textWidth("", 2), 0);
-});
+const MARKERS = [
+  // 3 leads
+  "Kyiv mourns as strikes kill 33 in three days",
+  "Papua unrest toll reaches 62 dead",
+  "Tehran claims tanker hit a mine in Hormuz",
+  // 10 smalls
+  "Kim returns home after China state visit",
+  "Kospi plunges 5.01% in AI selloff",
+  "central bank hikes rate to 6.00%",
+  "Woolworths hit twice: court loss, 14M breach",
+  "Bitcoin sinks to ~$51.8K, a two-year low",
+  "Trump breaks ground on TSMC",
+  "November jobs report due at 13:30 UTC",
+  "General strike halts Italy for 24 hours",
+  "England flu patients hit record 3,834 a day",
+  "Sydney heat passes 40",
+  // 19 briefs
+  "Bolton faces sentencing",
+  "UN condemns drone strike on CARE site",
+  "ends two-year exile, back in Caracas",
+  "Gukesh trails Sindarov",
+  "Monash IVF hacked",
+  "Falcon 9 to fly CHORUS",
+  "Weather to cost",
+  "Britain hits Russia",
+  "Israel razes six settler outposts",
+  "Trump signs law speeding energy builds",
+  "Bangladesh urges India to start Ganga talks",
+  "UNESCO backs Algeria mosaic",
+  "UNDP warns human progress has stalled",
+  "widen checks on 670 shadow ships",
+  "Moscow warns US over journalist held",
+  "Germany sends more IRIS-T missiles to Kyiv",
+  "Boko Haram attack kills nine travellers",
+  "Barrow seeks third term",
+  "Hanukkah begins at sundown",
+];
 
-test("wrapText keeps lines within the width and wraps on words", () => {
-  const lines = wrapText("KYIV MOURNS AS MALL IS HIT", 200, 3);
-  for (const l of lines) assert.ok(textWidth(l, 3) <= 200, l);
-  assert.ok(lines.length >= 2);
-  assert.equal(lines.join(" "), "KYIV MOURNS AS MALL IS HIT");
-});
-
-test("encodePng writes a valid 1024x1024 PNG with correct chunk CRCs", () => {
-  const cv = new Canvas(1024, 1024);
-  cv.fill([248, 244, 236]);
-  const png = encodePng(cv);
-  assert.equal(png[0], 137);
-  assert.equal(png[1], 80); // 'P'
-  assert.equal(png[2], 78); // 'N'
-  assert.equal(png[3], 71); // 'G'
-  // IHDR: width/height at offset 16/20
-  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+test("entry.png is a valid whole PNG, 1024x1024, <=1 MiB", () => {
+  assert.equal(ENTRY[0], 137);
+  assert.equal(ENTRY[1], 80);
+  assert.equal(ENTRY[2], 78);
+  assert.equal(ENTRY[3], 71);
+  const view = new DataView(ENTRY.buffer, ENTRY.byteOffset, ENTRY.byteLength);
   assert.equal(view.getUint32(16), 1024);
   assert.equal(view.getUint32(20), 1024);
-  // Walk chunks, verify CRCs and IEND termination
   let off = 8;
   let sawIEND = false;
-  while (off < png.length) {
+  while (off < ENTRY.length) {
     const len = view.getUint32(off);
-    const type = String.fromCharCode(...png.subarray(off + 4, off + 8));
+    const type = String.fromCharCode(...ENTRY.subarray(off + 4, off + 8));
     const stored = view.getUint32(off + 8 + len);
-    const crcData = png.subarray(off + 4, off + 8 + len);
-    assert.equal(crc32(crcData), stored, `bad CRC on ${type}`);
+    assert.equal(crc32(ENTRY.subarray(off + 4, off + 8 + len)), stored, `bad CRC on ${type}`);
     off += 12 + len;
     if (type === "IEND") sawIEND = true;
   }
-  assert.equal(off, png.length);
+  assert.equal(off, ENTRY.length);
   assert.ok(sawIEND);
-  assert.ok(png.length <= 1048576, `PNG ${png.length} bytes exceeds 1 MiB`);
+  assert.ok(ENTRY.length <= 1048576, `PNG ${ENTRY.length} bytes exceeds 1 MiB`);
+  assert.ok(ENTRY.length > 100000, `PNG ${ENTRY.length} bytes suspiciously small for a newspaper page`);
+  console.log(`entry.png: ${ENTRY.length} bytes`);
 });
 
-test("two runs from different directories write byte-identical files", () => {
+test("two runs of main.ts write byte-identical files equal to the committed entry.png", () => {
   const d1 = mkdtempSync(join(tmpdir(), "news-run1-"));
   const d2 = mkdtempSync(join(tmpdir(), "news-run2-"));
-  execFileSync("node", ["main.ts"], {
-    cwd: process.cwd(),
-    env: { ...process.env, MAKEFUN_OUTPUT_DIR: d1 },
-  });
-  execFileSync("node", ["main.ts"], {
-    cwd: process.cwd(),
-    env: { ...process.env, MAKEFUN_OUTPUT_DIR: d2 },
-  });
-  const f1 = join(d1, "entry.png");
-  const f2 = join(d2, "entry.png");
-  assert.ok(existsSync(f1) && existsSync(f2));
-  const b1 = readFileSync(f1);
-  const b2 = readFileSync(f2);
+  for (const d of [d1, d2]) {
+    execFileSync("node", ["main.ts"], {
+      cwd: ROOT,
+      env: { ...process.env, MAKEFUN_OUTPUT_DIR: d },
+    });
+  }
+  const b1 = readFileSync(join(d1, "entry.png"));
+  const b2 = readFileSync(join(d2, "entry.png"));
+  assert.ok(existsSync(join(d1, "entry.png")) && existsSync(join(d2, "entry.png")));
   assert.equal(b1.length, b2.length);
-  const h1 = createHash("sha256").update(b1).digest("hex");
-  const h2 = createHash("sha256").update(b2).digest("hex");
-  assert.equal(h1, h2, "runs are not deterministic");
-  assert.ok(b1.length <= 1048576);
-  console.log(`entry.png: ${b1.length} bytes, sha256 ${h1}`);
+  assert.equal(createHash("sha256").update(b1).digest("hex"), createHash("sha256").update(b2).digest("hex"), "runs are not deterministic");
+  assert.equal(createHash("sha256").update(b1).digest("hex"), createHash("sha256").update(ENTRY).digest("hex"), "run output differs from committed entry.png");
 });
 
-test("euro glyph exists and has ink", () => {
-  const g = glyphFor("€");
-  assert.ok(g.join("").includes("1"), "€ glyph is blank");
-  assert.equal(textWidth("€112BN", 3), 6 * 6 * 3 - 3);
+test("main.ts is stdlib-only with no network, clock or randomness", () => {
+  const imports = [...MAIN_TS.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(imports.length > 0, "main.ts has no imports");
+  for (const i of imports) assert.ok(i.startsWith("node:"), `non-stdlib import: ${i}`);
+  for (const banned of ["fetch(", "http", "https", "child_process", "Date.now", "Math.random", "net.", "dns"]) {
+    assert.ok(!MAIN_TS.includes(banned), `main.ts contains banned token: ${banned}`);
+  }
+  assert.ok(MAIN_TS.includes("copyFileSync"), "main.ts should copy the committed image");
 });
 
-test("story count is 33 (3 leads + 10 small + 20 briefs)", () => {
-  assert.equal(STORY_COUNT, 33);
-  assert.equal(LEADS.length, 3);
-  assert.equal(SMALLS.length, 10);
-  assert.equal(BRIEFS.length, 20);
+test("story count is 32 (3 leads + 10 small + 19 briefs)", () => {
+  const leads = (PAGE.match(/class="lead"/g) || []).length;
+  const smalls = (PAGE.match(/class="small"/g) || []).length;
+  const briefs = (PAGE.match(/class="brief"/g) || []).length;
+  assert.equal(leads, 3);
+  assert.equal(smalls, 10);
+  assert.equal(briefs, 19);
+  assert.equal(leads + smalls + briefs, 32);
 });
 
-test("every card headline fits 2 lines and body fits 3 lines in its box", () => {
-  for (const card of [...LEADS, ...SMALLS]) {
-    const w = LEADS.includes(card) ? 300 : 176;
-    const head = wrapText(card.headline, w, 2, 2);
-    assert.equal(head.join(" "), card.headline.toUpperCase(), `${card.n} headline wraps past 2 lines: ${head.join(" / ")}`);
-    const body = wrapText(card.body, w, 1, 3);
-    assert.equal(body.join(" "), card.body.toUpperCase(), `${card.n} body wraps past 3 lines`);
-    if (card.why) {
-      const why = wrapText(card.why, w, 1, 2);
-      assert.equal(why.join(" "), card.why.toUpperCase(), `${card.n} why wraps past 2 lines`);
-    }
+test("all 32 story markers are present in page.html", () => {
+  assert.equal(MARKERS.length, 32);
+  for (const m of MARKERS) assert.ok(PAGE.includes(m), `missing story marker: ${m}`);
+});
+
+test("13 illustrated scenes plus 1 map SVG are present", () => {
+  const svgs = (PAGE.match(/<svg/g) || []).length;
+  assert.equal(svgs, 14, `expected 14 SVGs (13 scenes + map), found ${svgs}`);
+});
+
+test("map has 12 numbered pins and the key names all 13 stories", () => {
+  const mapSvg = PAGE.slice(PAGE.indexOf('class="map"'), PAGE.indexOf("</svg>", PAGE.indexOf('class="map"')));
+  const pins = (mapSvg.match(/<circle cx=/g) || []).length;
+  assert.equal(pins, 12, `expected 12 map pins (Bitcoin is global, no pin), found ${pins}`);
+  for (const n of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]) {
+    assert.ok(PAGE.includes(`<b>${n}</b>`), `map key missing number ${n}`);
   }
 });
 
-test("every brief fits its column with no truncation", () => {
-  for (const b of BRIEFS) {
-    const line = "• " + b.region + " — " + b.text;
-    assert.ok(textWidth(line, 1) <= 332, `brief too long (${textWidth(line, 1)}px): ${line}`);
+test("the masthead names the day: FRIDAY 4 DECEMBER 2026", () => {
+  assert.ok(PAGE.includes("FRIDAY"));
+  const hits = (PAGE.match(/4 DECEMBER 2026/g) || []).length;
+  assert.ok(hits >= 3, `expected "4 DECEMBER 2026" at least 3 times, found ${hits}`);
+  assert.ok(PAGE.includes("THE WORLD TODAY"));
+  assert.ok(PAGE.includes("32 STORIES"));
+});
+
+test("DATE CHECK box names the 3-Dec exclusions and the Gambia preview", () => {
+  assert.ok(PAGE.includes("DATE CHECK"));
+  for (const excl of ["Huang Senate hearing", "India parliament vote", "Europa Clipper flyby", "Nepal 3,915 missing", "Carney 2030 target", "Gaza tent flood death"]) {
+    assert.ok(PAGE.includes(excl), `DATE CHECK missing exclusion: ${excl}`);
+  }
+  assert.ok(PAGE.includes("Gambia votes"));
+  assert.ok(PAGE.includes("all 3 Dec"));
+});
+
+test("numbers strip carries the six verified figures", () => {
+  for (const v of ["62", "5.01%", "6.00%", "14M", "33", "40"]) {
+    assert.ok(PAGE.includes(v), `numbers strip missing ${v}`);
   }
 });
 
-test("date-check lines fit inside the box", () => {
-  assert.ok(textWidth(DATE_CHECK_L1, 1) <= 976, `L1 ${textWidth(DATE_CHECK_L1, 1)}px`);
-  assert.ok(textWidth(DATE_CHECK_L2, 1) <= 976, `L2 ${textWidth(DATE_CHECK_L2, 1)}px`);
+test("no stale or wrong figures survive (Bitcoin $55k / $93k)", () => {
+  for (const bad of ["55K", "$93", "Steadies near", "SEOUL SHARES JUMP", "Seoul shares jump"]) {
+    assert.ok(!PAGE.includes(bad), `stale figure present: ${bad}`);
+  }
+  assert.ok(PAGE.includes("~$51.8K"), "Bitcoin must show the verified ~$51.8K");
 });
 
-test("numbers strip values and labels fit their cells", () => {
-  for (const n of NUMBERS) {
-    assert.ok(textWidth(n.value, n.scale) <= 137, `number too wide: ${n.value}`);
-    const labels = wrapText(n.label, 137, 1, 2);
-    assert.equal(labels.join(" "), n.label.toUpperCase(), `label wraps past 2 lines: ${n.label}`);
-  }
+test("claims are labelled: Hormuz is CLAIM, Gambia is TOMORROW", () => {
+  assert.ok(PAGE.includes('badge claim">CLAIM'), "Hormuz card must carry the CLAIM badge");
+  assert.ok(PAGE.includes("TOMORROW:"), "Gambia brief must be labelled TOMORROW");
 });
 
-test("every card's sources fit beside its badge", () => {
-  for (const card of [...LEADS, ...SMALLS]) {
-    const w = LEADS.includes(card) ? 320 : 192;
-    const pad = LEADS.includes(card) ? 20 : 16;
-    const badgeW = textWidth(card.badge, 1) + 10;
-    assert.ok(
-      textWidth(card.sources, 1) <= w - pad - badgeW - 8,
-      `${card.n} sources overlap badge: ${card.sources}`,
-    );
-  }
+test("Chromium render of page.html fits the 1024px viewport", () => {
+  const d = mkdtempSync(join(tmpdir(), "news-render-"));
+  execFileSync("node", ["tools/render.mjs", join(d, "out.png")], { cwd: ROOT, stdio: "pipe" });
+  assert.ok(existsSync(join(d, "out.png")));
 });
 
-test("no story text uses a glyph outside the font (no '?' fallbacks)", () => {
-  const all = [
-    ...LEADS.flatMap((c) => [c.headline, c.body, c.why, c.sources, c.tag]),
-    ...SMALLS.flatMap((c) => [c.headline, c.body, c.sources, c.tag]),
-    ...BRIEFS.flatMap((b) => [b.region + " — " + b.text]),
-    ...NUMBERS.flatMap((n) => [n.value, n.label]),
-    DATE_CHECK_L1, DATE_CHECK_L2,
-  ].join(" ");
-  for (const ch of new Set(all.toUpperCase())) {
-    if (ch === " ") continue;
-    assert.notEqual(glyphFor(ch).join(""), glyphFor("?").join(""), `missing glyph for ${JSON.stringify(ch)}`);
-  }
+test("Chromium render is deterministic across two renders", () => {
+  const d = mkdtempSync(join(tmpdir(), "news-render2-"));
+  execFileSync("node", ["tools/render.mjs", join(d, "out.png"), "--twice"], { cwd: ROOT, stdio: "pipe" });
+  assert.ok(existsSync(join(d, "out.png")));
+});
+
+test("300px downscale stays a dense, readable newspaper page (criterion 5 proxy)", () => {
+  const script = [
+    "from PIL import Image",
+    "im = Image.open('entry.png').convert('RGB').resize((300,300), Image.LANCZOS)",
+    "px = list(im.getdata())",
+    "distinct = len(set(px))",
+    "paper = sum(1 for r,g,b in px if abs(r-247)<12 and abs(g-243)<12 and abs(b-234)<12)",
+    "nonpaper = 1 - paper/len(px)",
+    "print(f'distinct={distinct} nonpaper={nonpaper:.2f}')",
+    "assert distinct >= 40, f'only {distinct} distinct colours at 300px'",
+    "assert nonpaper >= 0.25, f'non-paper fraction {nonpaper:.2f} too low'",
+  ].join("\n");
+  const out = execFileSync("python3", ["-c", script], { cwd: ROOT, encoding: "utf8" });
+  console.log(out.trim());
+});
+
+test("README carries the three live make.fun badge lines with /bounty/ links", () => {
+  const badges = (README.match(/make\.fun\/badge\//g) || []).length;
+  assert.ok(badges >= 3, `expected 3 badge lines, found ${badges}`);
+  assert.ok(!README.includes("/c/news-image-20261204"), "badge links must use /bounty/, not /c/");
+  assert.ok(README.includes("https://make.fun/bounty/news-image-20261204"));
 });

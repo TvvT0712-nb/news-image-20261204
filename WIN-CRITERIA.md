@@ -1,4 +1,43 @@
-# WIN CRITERIA — news-image-20261204 (v2, revised 2026-12-04)
+# WIN CRITERIA — news-image-20261204 (v3, revised 2026-12-04 ~21:40 CST)
+
+## v3 — what changed and why (supersedes the v2 targets below)
+- **The gap was craft, not checklist.** v2 fixed every measurable item and
+  scored LOWER (970,790 vs v1 974,221; intervals overlap = noise). Side by
+  side, winners have smooth serif headlines + rich flat-colour scenes +
+  whitespace, legible at 300px; v2 had a 5×7 bitmap pixel font and crude
+  rectangle scenes — nearly unreadable mush at 300px.
+- **Typography claim TESTED and WRONG.** Smooth type IS closable: main.ts
+  is now a stdlib-only COPY script for a PNG rendered locally with
+  headless Chromium (system fonts: Noto Serif Display Black, Liberation
+  Serif/Sans). The competition's own RULES.txt blesses this ("a repository
+  holding the image and a one-line program that copies it there"; the
+  starter kit is itself a copy entry). Two Chromium renders are
+  byte-identical; two main.ts runs write byte-identical files equal to the
+  committed entry.png (306,840 B).
+- **Story count corrected.** Top-5 Dec-4 entries have 25–32 stories; the
+  "45+" target belonged to the Nov-29 contest. v3 has 32 (3 leads + 10
+  small + 19 briefs), in the winning band.
+- **Four biggest missing stories added, all verified Dec 4:** Papua unrest
+  62 dead (new lead #2), KOSPI −5.01%, RBI 6.00% (+50 bps), Woolworths
+  14M-record breach (merged with the court card), Bitcoin ~$51.8k
+  two-year low (r50's "~$93k" and v2's "~$55k" both wrong), TSMC $265bn
+  groundbreaking, Gambia votes tomorrow (labelled TOMORROW), Hanukkah
+  begins tonight. Dropped: "Seoul shares jump" (contradicted by −5.01%),
+  "Bitcoin steadies near $55k" (wrong), weakest briefs.
+- **Date theory weakened.** r3 and r4 disagree on what's Dec 4 (r4
+  excludes flu/€112bn/Monash as Thursday) and both rank top-5. v3 keeps
+  flu/€112bn/Monash (reported/disclosed Friday) and the DATE CHECK box.
+- **300px legibility verified by viewing the downscale:** masthead, date,
+  lead headlines, numbers strip and map all read at 300px.
+- **Live bar at v3 build:** 7,230 entries; v2 rank 1,957, judge 970,790;
+  top-50 line 986,860; gap 16,070. Honest caveat: no local proxy predicts
+  the judge; v3 fixes the one decisive visible gap but a top-50 finish is
+  NOT guaranteed.
+
+## v2 criteria (kept where still true)
+Competition: "Sum up 4 December's world news in one image" ($100, 50 paid places).
+Judge: AI model (z-ai/glm-5.3-flash), pairwise image comparison, NO news feed,
+NOT told which day. Criteria in order:
 
 Competition: "Sum up 4 December's world news in one image" ($100, 50 paid places).
 Judge: AI model (z-ai/glm-5.3-flash), pairwise image comparison, NO news feed,
