@@ -2,131 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>THE WORLD TODAY — FRIDAY 4 DECEMBER 2026</title>
+<title>FRIDAY 4 DECEMBER 2026 — THE WORLD IN ONE DAY</title>
 <style>
+  /* ---------- v4 visual system (CSS variables = the style-preset pick) ----------
+     Variant A (safe, Paper & Ink): cream paper, charcoal ink, crimson accent,
+     navy masthead, serif display + serif body. Variants B/C swap this block. */
+  :root {
+    --paper: #faf9f7;
+    --ink: #1a1a1a;
+    --navy: #14213d;
+    --accent: #c41e3a;
+    --gold: #8a6408;
+    --muted: #605c54;
+    --faint: #ddd6c6;
+    --rule: #1a1a1a;
+    --display: "Noto Serif Display", "Liberation Serif", serif;
+    --body: "Liberation Serif", "Noto Serif Display", serif;
+    --sans: "Liberation Sans", "DejaVu Sans", sans-serif;
+    --badge-radius: 2px;
+    --card-border: 2px solid var(--ink);
+    --num-red: #c41e3a;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1024px; height: 1024px; }
   body {
-    background: #f7f3ea;
-    color: #181818;
-    font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
-    padding: 6px 16px 6px 16px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    padding: 6px 16px 4px 16px;
     overflow: hidden;
   }
-  .serif { font-family: "Liberation Serif", "Noto Serif Display", serif; }
-  .display { font-family: "Noto Serif Display", "Liberation Serif", serif; }
 
-  /* ---------- masthead ---------- */
-  .masthead { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3px; }
-  .nameplate { font-family: "Noto Serif Display", "Liberation Serif", serif; font-weight: 900; font-size: 48px; line-height: 0.95; color: #0d1b3e; letter-spacing: -1px; }
-  .datebox { text-align: right; }
-  .datebox .dow { font-size: 13px; font-weight: bold; letter-spacing: 4px; color: #b2221c; }
-  .datebox .date { font-family: "Noto Serif Display", "Liberation Serif", serif; font-weight: 900; font-size: 26px; line-height: 1.05; color: #0d1b3e; }
-  .datebox .sub { font-size: 9.5px; letter-spacing: 2px; color: #605c54; margin-top: 2px; }
-  .rule-thick { height: 3px; background: #0d1b3e; }
-  .rule-thin { height: 1px; background: #0d1b3e; margin-top: 2px; }
-
-  /* ---------- ticker ---------- */
-  .ticker { background: #0d1b3e; color: #f7f3ea; font-size: 10.5px; font-weight: bold; letter-spacing: 1px; padding: 4px 10px; margin-top: 4px; white-space: nowrap; overflow: hidden; }
+  /* ---------- masthead: the DATE is the hero ---------- */
+  .kicker { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 10px; font-weight: bold; letter-spacing: 3px; color: var(--accent); padding-bottom: 1px; }
+  .kicker .r { color: var(--muted); letter-spacing: 2px; }
+  .masthead { background: var(--navy); color: #faf9f7; text-align: center; padding: 6px 10px 7px 10px; }
+  .masthead .date { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: 0.98; letter-spacing: -1px; }
+  .masthead .date .day { color: #f6c440; }
+  .masthead .sub { font-family: var(--sans); font-size: 10px; font-weight: bold; letter-spacing: 3px; margin-top: 3px; color: #d8dce6; }
+  .ticker { background: var(--navy); color: #faf9f7; font-family: var(--sans); font-size: 10px; font-weight: bold; letter-spacing: 0.5px; padding: 3px 10px; margin-top: 3px; white-space: nowrap; overflow: hidden; border-top: 1px solid #3a4a6b; }
   .ticker b { color: #f6c440; }
 
-  /* ---------- leads ---------- */
-  .leads { display: flex; gap: 10px; margin-top: 6px; }
-  .lead { width: 318px; border-top: 2px solid #181818; padding-top: 5px; }
-  .scene { width: 318px; height: 88px; display: block; }
-  .tagrow { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
-  .tag { font-size: 9px; font-weight: bold; letter-spacing: 1.2px; color: #b2221c; }
-  .badge { font-size: 8px; font-weight: bold; letter-spacing: 1px; color: #fff; padding: 2px 6px; border-radius: 2px; }
-  .badge.confirmed { background: #226e34; } .badge.claim { background: #b2221c; } .badge.official { background: #1e5aa0; } .badge.today { background: #c48c10; }
-  .lead h2 { font-family: "Liberation Serif", "Noto Serif Display", serif; font-weight: bold; font-size: 18.5px; line-height: 1.12; margin-top: 4px; color: #0d1b3e; }
-  .lead p.body { font-size: 11px; line-height: 1.28; margin-top: 4px; color: #26241f; }
-  .lead p.why { font-size: 10px; line-height: 1.3; margin-top: 4px; color: #4a463d; }
-  .lead p.why b { color: #b2221c; }
-  .lead p.src { font-size: 8px; letter-spacing: 1px; color: #605c54; margin-top: 3px; }
-
-  /* ---------- smalls ---------- */
-  .smalls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .small { width: 192px; border-top: 1px solid #181818; padding-top: 4px; }
-  .small .scene { width: 192px; height: 54px; }
-  .small h3 { font-family: "Liberation Serif", "Noto Serif Display", serif; font-weight: bold; font-size: 12.5px; line-height: 1.12; margin-top: 4px; color: #0d1b3e; }
-  .small p.body { font-size: 9.5px; line-height: 1.25; margin-top: 3px; color: #26241f; }
-  .small p.src { font-size: 7.5px; letter-spacing: 0.8px; color: #605c54; margin-top: 2px; }
-
-  /* ---------- numbers strip ---------- */
-  .numbers { display: flex; border-top: 2px solid #0d1b3e; border-bottom: 2px solid #0d1b3e; margin-top: 6px; padding: 4px 0; }
+  /* ---------- numbers strip (directly under masthead) ---------- */
+  .numbers { display: flex; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); margin-top: 5px; padding: 3px 0; }
   .numbers .num { flex: 1; text-align: center; border-left: 1px solid #beb8ac; }
   .numbers .num:first-child { border-left: none; }
-  .numbers .v { font-family: "Noto Serif Display", "Liberation Serif", serif; font-weight: 900; font-size: 20px; line-height: 1; color: #b2221c; }
-  .numbers .l { font-size: 7.8px; font-weight: bold; letter-spacing: 0.8px; color: #4a463d; margin-top: 2px; }
-  .numbers .title { position: absolute; }
+  .numbers .v { font-family: var(--display); font-weight: 900; font-size: 21px; line-height: 1; color: var(--num-red); }
+  .numbers .l { font-family: var(--sans); font-size: 7.8px; font-weight: bold; letter-spacing: 0.8px; color: #4a463d; margin-top: 1px; }
+  .numbers .title { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1.5px; color: var(--navy); align-self: center; padding-right: 8px; }
+
+  /* ---------- timeline: the day in UTC ---------- */
+  .timeline { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 0.6px; color: var(--ink); background: #f0e9d8; padding: 3px 10px; margin-top: 4px; white-space: nowrap; overflow: hidden; }
+  .timeline b { color: var(--accent); }
+  .timeline .t { color: var(--navy); }
+
+  /* ---------- region breadth bar ---------- */
+  .regions { display: flex; margin-top: 4px; font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 0.8px; }
+  .regions .seg { padding: 3px 0; text-align: center; color: #fff; }
+  .regions .r-eu { background: #1e5aa0; flex: 9; }
+  .regions .r-am { background: #b2221c; flex: 6; }
+  .regions .r-ap { background: #2f6b3a; flex: 8; }
+  .regions .r-me { background: #8a6408; flex: 4; }
+  .regions .r-af { background: #7a4a8a; flex: 3; }
+  .regions .r-gl { background: #4a463d; flex: 2; }
+
+  /* ---------- numbered cards ---------- */
+  .num-badge { position: absolute; top: 0; left: 0; width: 22px; height: 22px; background: var(--accent); color: #fff; font-family: var(--sans); font-weight: bold; font-size: 12px; line-height: 22px; text-align: center; border-radius: var(--badge-radius); z-index: 2; }
+  .lead, .small { position: relative; }
+  .leads { display: flex; gap: 10px; margin-top: 5px; }
+  .lead { width: 318px; border-top: var(--card-border); padding-top: 5px; }
+  .scene { width: 318px; height: 84px; display: block; }
+  .tagrow { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .tag { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1.2px; color: var(--accent); }
+  .badge { font-family: var(--sans); font-size: 8px; font-weight: bold; letter-spacing: 1px; color: #fff; padding: 2px 6px; border-radius: var(--badge-radius); }
+  .badge.confirmed { background: #226e34; } .badge.claim { background: #b2221c; } .badge.official { background: #1e5aa0; } .badge.today { background: #8a6408; }
+  .lead h2 { font-family: var(--display); font-weight: bold; font-size: 18px; line-height: 1.12; margin-top: 4px; color: var(--navy); }
+  .lead p.body { font-family: var(--body); font-size: 11px; line-height: 1.28; margin-top: 4px; color: #26241f; }
+  .lead p.why { font-family: var(--body); font-size: 10px; line-height: 1.3; margin-top: 3px; color: #4a463d; }
+  .lead p.why b { color: var(--accent); }
+  .lead p.src { font-family: var(--sans); font-size: 8px; letter-spacing: 1px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- smalls ---------- */
+  .smalls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .small { width: 192px; border-top: 1px solid var(--ink); padding-top: 4px; }
+  .small .scene { width: 192px; height: 54px; }
+  .small .num-badge { width: 18px; height: 18px; font-size: 10px; line-height: 18px; }
+  .small h3 { font-family: var(--display); font-weight: bold; font-size: 12px; line-height: 1.12; margin-top: 4px; color: var(--navy); }
+  .small p.body { font-family: var(--body); font-size: 9.5px; line-height: 1.2; margin-top: 3px; color: #26241f; }
+  .small p.src { font-family: var(--sans); font-size: 7.5px; letter-spacing: 0.8px; color: var(--muted); margin-top: 1px; }
 
   /* ---------- bottom: briefs + sidebar ---------- */
-  .bottom { display: flex; gap: 12px; margin-top: 6px; }
+  .bottom { display: flex; gap: 12px; margin-top: 5px; }
   .briefs { width: 640px; }
-  .briefs h4, .sidebar h4 { font-size: 10px; font-weight: bold; letter-spacing: 2px; color: #0d1b3e; border-bottom: 1px solid #0d1b3e; padding-bottom: 2px; margin-bottom: 3px; }
+  .briefs h4, .sidebar h4 { font-family: var(--sans); font-size: 10px; font-weight: bold; letter-spacing: 2px; color: var(--navy); border-bottom: 1px solid var(--navy); padding-bottom: 2px; margin-bottom: 2px; }
   .briefcols { display: flex; gap: 14px; }
-  .briefcol { width: 313px; }
-  .brief { font-size: 10px; line-height: 1.25; padding: 2.6px 0; border-bottom: 1px solid #ddd6c6; }
-  .brief b { color: #b2221c; }
-  .brief .s { font-size: 7.5px; color: #605c54; letter-spacing: 0.5px; }
+  .briefcol { width: 204px; }
+  .brief { font-family: var(--body); font-size: 9.5px; line-height: 1.2; padding: 2px 0; border-bottom: 1px solid var(--faint); }
+  .brief b { color: var(--accent); }
+  .brief .n { font-family: var(--sans); font-weight: bold; color: var(--accent); }
+  .brief .s { font-family: var(--sans); font-size: 7.5px; color: var(--muted); letter-spacing: 0.5px; }
   .sidebar { width: 340px; }
-  .map { width: 340px; height: 138px; display: block; background: #c4d6e2; }
-  .mapkey { font-size: 7.8px; line-height: 1.45; color: #4a463d; margin-top: 3px; }
-  .mapkey b { color: #b2221c; }
-  .datecheck { border: 1.5px solid #0d1b3e; padding: 5px 8px; margin-top: 5px; background: #fdfbf5; }
-  .datecheck h5 { font-size: 9.5px; font-weight: bold; letter-spacing: 1.2px; color: #0d1b3e; }
-  .datecheck p { font-size: 9px; line-height: 1.4; margin-top: 3px; color: #26241f; }
-  .datecheck p b { color: #b2221c; }
+  .map { width: 340px; height: 104px; display: block; background: #c4d6e2; }
+  .mapkey { font-family: var(--sans); font-size: 7.8px; line-height: 1.45; color: #4a463d; margin-top: 2px; }
+  .mapkey b { color: var(--accent); }
+  .datecheck { border: 1.5px solid var(--navy); padding: 4px 8px; margin-top: 5px; background: #fdfbf5; }
+  .datecheck h5 { font-family: var(--sans); font-size: 9.5px; font-weight: bold; letter-spacing: 1.2px; color: var(--navy); }
+  .datecheck p { font-family: var(--body); font-size: 9px; line-height: 1.4; margin-top: 2px; color: #26241f; }
+  .datecheck p b { color: var(--accent); }
 
   /* ---------- footer ---------- */
-  .footer { border-top: 2px solid #0d1b3e; margin-top: 6px; padding-top: 4px; display: flex; justify-content: space-between; font-size: 8.5px; color: #605c54; letter-spacing: 0.5px; }
-  .footer b { color: #0d1b3e; }
+  .footer { border-top: 2px solid var(--navy); margin-top: 5px; padding-top: 3px; display: flex; justify-content: space-between; font-family: var(--sans); font-size: 8.5px; color: var(--muted); letter-spacing: 0.5px; }
+  .footer b { color: var(--navy); }
+  .legend { font-family: var(--sans); font-size: 8.5px; color: var(--muted); margin-top: 2px; text-align: center; letter-spacing: 0.4px; }
+  .legend b { color: var(--navy); }
 </style>
 </head>
 <body>
 
-<!-- ============ MASTHEAD ============ -->
+<!-- ============ MASTHEAD: THE DATE IS THE HERO ============ -->
+<div class="kicker"><span>THE WORLD IN ONE DAY</span><span class="r">32 STORIES &middot; ALL 6 CONTINENTS &middot; ALL TIMES UTC</span></div>
 <div class="masthead">
-  <div class="nameplate">THE WORLD TODAY</div>
-  <div class="datebox">
-    <div class="dow">FRIDAY</div>
-    <div class="date">4 DECEMBER 2026</div>
-    <div class="sub">THE DAY IN FULL &middot; 32 STORIES</div>
-  </div>
+  <div class="date"><span class="day">Friday</span> 4 December 2026</div>
 </div>
-<div class="rule-thick"></div>
-<div class="rule-thin"></div>
+<div class="ticker"><b>KYIV MOURNS</b> &nbsp;&middot;&nbsp; PAPUA TOLL 62 &nbsp;&middot;&nbsp; US SHEDS 6,000 JOBS &nbsp;&middot;&nbsp; HORMUZ MINE CLAIM &nbsp;&middot;&nbsp; KIM RETURNS &nbsp;&middot;&nbsp; RBI 6.00% &nbsp;&middot;&nbsp; ITALY STRIKES</div>
 
-<div class="ticker"><b>KYIV MOURNS</b> &nbsp;&middot;&nbsp; PAPUA TOLL 62 &nbsp;&middot;&nbsp; KOSPI &minus;5.01% &nbsp;&middot;&nbsp; RBI 6.00% &nbsp;&middot;&nbsp; WOOLWORTHS 14M BREACH &nbsp;&middot;&nbsp; BITCOIN 2-YEAR LOW &nbsp;&middot;&nbsp; TSMC $265BN &nbsp;&middot;&nbsp; ITALY STRIKES</div>
+<!-- ============ NUMBERS STRIP ============ -->
+<div class="numbers">
+  <span class="title">FRIDAY<br>IN NUMBERS</span>
+  <div class="num"><div class="v">33</div><div class="l">KYIV DEAD IN 3 DAYS</div></div>
+  <div class="num"><div class="v">62</div><div class="l">PAPUA DEAD</div></div>
+  <div class="num"><div class="v">&minus;6,000</div><div class="l">US PAYROLLS</div></div>
+  <div class="num"><div class="v">EUR 112bn</div><div class="l">WEATHER COST 2026</div></div>
+  <div class="num"><div class="v">3,834</div><div class="l">FLU PATIENTS A DAY</div></div>
+  <div class="num"><div class="v">40&deg;C</div><div class="l">SYDNEY HEAT PEAK</div></div>
+</div>
+
+<!-- ============ TIMELINE: THE DAY IN UTC ============ -->
+<div class="timeline"><b>THE DAY IN UTC</b> &nbsp; <span class="t">DAWN</span> Kim home by train &nbsp;&middot;&nbsp; <span class="t">MORNING</span> RBI decision 04:30 &nbsp;&middot;&nbsp; <span class="t">MIDDAY</span> CHORUS launch 12:55 &nbsp;&middot;&nbsp; <span class="t">AFTERNOON</span> US jobs 13:30 &nbsp;&middot;&nbsp; <span class="t">TONIGHT</span> NROL-132 20:02</div>
+
+<!-- ============ REGION BREADTH BAR ============ -->
+<div class="regions">
+  <div class="seg r-eu">EUROPE 9</div>
+  <div class="seg r-am">AMERICAS 6</div>
+  <div class="seg r-ap">ASIA-PACIFIC 8</div>
+  <div class="seg r-me">MIDDLE EAST 4</div>
+  <div class="seg r-af">AFRICA 3</div>
+  <div class="seg r-gl">GLOBAL 2</div>
+</div>
 
 <!-- ============ LEADS ============ -->
 <div class="leads">
 
   <div class="lead">
+    <div class="num-badge">1</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#33465f"/>
-      <rect y="58" width="320" height="42" fill="#7a5448"/>
+      <rect width="320" height="100" fill="#2e3d55"/>
+      <rect y="58" width="320" height="42" fill="#6b4a3f"/>
       <circle cx="268" cy="22" r="11" fill="#f6c440"/>
-      <rect x="8" y="46" width="26" height="54" fill="#262c36"/><rect x="14" y="52" width="4" height="5" fill="#f6c440"/><rect x="22" y="62" width="4" height="5" fill="#f6c440"/>
-      <rect x="40" y="34" width="22" height="66" fill="#1e232c"/><rect x="45" y="40" width="4" height="5" fill="#f6c440"/><rect x="53" y="50" width="4" height="5" fill="#f6c440"/>
-      <rect x="68" y="52" width="30" height="48" fill="#262c36"/>
-      <rect x="104" y="40" width="24" height="60" fill="#1e232c"/><rect x="110" y="46" width="4" height="5" fill="#f6c440"/>
-      <rect x="134" y="56" width="28" height="44" fill="#262c36"/>
-      <rect x="218" y="44" width="26" height="56" fill="#1e232c"/><rect x="224" y="50" width="4" height="5" fill="#f6c440"/>
-      <rect x="250" y="52" width="30" height="48" fill="#262c36"/><rect x="256" y="58" width="4" height="5" fill="#f6c440"/>
-      <rect x="286" y="40" width="24" height="60" fill="#1e232c"/>
+      <rect x="8" y="46" width="26" height="54" fill="#232833"/><rect x="14" y="52" width="4" height="5" fill="#f6c440"/><rect x="22" y="62" width="4" height="5" fill="#f6c440"/><rect x="14" y="72" width="4" height="5" fill="#f6c440"/><rect x="22" y="82" width="4" height="5" fill="#f6c440"/><rect x="14" y="90" width="4" height="5" fill="#f6c440"/>
+      <rect x="40" y="34" width="22" height="66" fill="#1b2029"/><rect x="45" y="40" width="4" height="5" fill="#f6c440"/><rect x="53" y="50" width="4" height="5" fill="#f6c440"/><rect x="45" y="60" width="4" height="5" fill="#f6c440"/><rect x="53" y="70" width="4" height="5" fill="#f6c440"/><rect x="45" y="80" width="4" height="5" fill="#f6c440"/><rect x="53" y="88" width="4" height="5" fill="#f6c440"/>
+      <rect x="68" y="52" width="30" height="48" fill="#232833"/><rect x="74" y="58" width="4" height="5" fill="#f6c440"/><rect x="84" y="68" width="4" height="5" fill="#f6c440"/><rect x="74" y="78" width="4" height="5" fill="#f6c440"/><rect x="84" y="88" width="4" height="5" fill="#f6c440"/>
+      <rect x="104" y="40" width="24" height="60" fill="#1b2029"/><rect x="110" y="46" width="4" height="5" fill="#f6c440"/><rect x="118" y="56" width="4" height="5" fill="#f6c440"/><rect x="110" y="66" width="4" height="5" fill="#f6c440"/><rect x="118" y="76" width="4" height="5" fill="#f6c440"/>
+      <rect x="134" y="56" width="28" height="44" fill="#232833"/><rect x="140" y="62" width="4" height="5" fill="#f6c440"/><rect x="150" y="72" width="4" height="5" fill="#f6c440"/><rect x="140" y="82" width="4" height="5" fill="#f6c440"/>
+      <rect x="218" y="44" width="26" height="56" fill="#1b2029"/><rect x="224" y="50" width="4" height="5" fill="#f6c440"/><rect x="232" y="60" width="4" height="5" fill="#f6c440"/><rect x="224" y="70" width="4" height="5" fill="#f6c440"/><rect x="232" y="80" width="4" height="5" fill="#f6c440"/>
+      <rect x="250" y="52" width="30" height="48" fill="#232833"/><rect x="256" y="58" width="4" height="5" fill="#f6c440"/><rect x="264" y="68" width="4" height="5" fill="#f6c440"/><rect x="256" y="78" width="4" height="5" fill="#f6c440"/>
+      <rect x="286" y="40" width="24" height="60" fill="#1b2029"/><rect x="292" y="48" width="4" height="5" fill="#f6c440"/><rect x="300" y="58" width="4" height="5" fill="#f6c440"/><rect x="292" y="68" width="4" height="5" fill="#f6c440"/>
       <circle cx="178" cy="62" r="17" fill="#e87a20"/><circle cx="178" cy="62" r="10" fill="#f6c440"/><circle cx="178" cy="62" r="4" fill="#fff3c4"/>
       <g stroke="#f6c440" stroke-width="2"><line x1="178" y1="38" x2="178" y2="30"/><line x1="178" y1="86" x2="178" y2="94"/><line x1="154" y1="62" x2="146" y2="62"/><line x1="202" y1="62" x2="210" y2="62"/><line x1="161" y1="45" x2="155" y2="39"/><line x1="195" y1="45" x2="201" y2="39"/><line x1="161" y1="79" x2="155" y2="85"/><line x1="195" y1="79" x2="201" y2="85"/></g>
       <circle cx="168" cy="34" r="7" fill="#8a8880"/><circle cx="180" cy="26" r="9" fill="#787670"/><circle cx="192" cy="32" r="6" fill="#8a8880"/>
+      <rect x="120" y="84" width="34" height="12" fill="#b2221c"/><rect x="126" y="88" width="8" height="4" fill="#f6c440"/><rect x="138" y="88" width="8" height="4" fill="#f6c440"/><circle cx="128" cy="97" r="3" fill="#181818"/><circle cx="146" cy="97" r="3" fill="#181818"/>
+      <rect x="150" y="86" width="10" height="10" fill="#f6c440"/><rect x="162" y="84" width="16" height="12" fill="#d8dce6"/>
     </svg>
     <div class="tagrow"><span class="tag">UKRAINE &middot; WAR</span><span class="badge confirmed">CONFIRMED</span></div>
     <h2>Kyiv mourns as strikes kill 33 in three days</h2>
-    <p class="body">The capital holds a day of mourning Friday after three days of strikes killed 33, four at the Obolon mall. Zelenskyy pressed allies for more air defences.</p>
+    <p class="body">The capital holds a day of mourning Friday after three days of strikes killed 33, four at the Obolon mall.</p>
     <p class="why"><b>WHY IT MATTERS</b> &mdash; Air defences run short as winter sets in.</p>
     <p class="src">BBC &middot; AL JAZEERA &middot; GUARDIAN</p>
   </div>
 
   <div class="lead">
+    <div class="num-badge">2</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#bcd8e8"/>
       <polygon points="0,100 70,28 140,100" fill="#2f6b3a"/>
@@ -137,34 +192,45 @@
       <polygon points="156,76 176,64 200,64 204,76" fill="#8a1f1a"/>
       <rect x="128" y="82" width="6" height="8" fill="#33465f"/><rect x="142" y="82" width="6" height="8" fill="#33465f"/><rect x="170" y="82" width="6" height="8" fill="#33465f"/><rect x="184" y="82" width="6" height="8" fill="#33465f"/>
       <circle cx="236" cy="66" r="8" fill="#787670"/><circle cx="242" cy="54" r="10" fill="#8a8880"/><circle cx="250" cy="42" r="8" fill="#787670"/><circle cx="256" cy="30" r="6" fill="#8a8880"/>
+      <circle cx="96" cy="30" r="6" fill="#787670"/><circle cx="102" cy="20" r="8" fill="#8a8880"/>
       <rect x="30" y="86" width="60" height="14" fill="#4a7a4a"/>
+      <rect x="232" y="88" width="40" height="12" fill="#3f7d4a"/>
+      <circle cx="52" cy="80" r="4" fill="#f6c440"/><circle cx="66" cy="84" r="3" fill="#f6c440"/>
+      <circle cx="248" cy="82" r="3" fill="#f6c440"/><circle cx="260" cy="86" r="3" fill="#f6c440"/>
+      <path d="M40,26 q5,-5 10,0 M56,20 q5,-5 10,0" stroke="#1e3a24" stroke-width="1.5" fill="none"/>
       <text x="160" y="20" font-family="Liberation Serif, serif" font-weight="bold" font-size="15" fill="#1e3a24" text-anchor="middle">62 DEAD &middot; 11,111 DISPLACED</text>
     </svg>
     <div class="tagrow"><span class="tag">INDONESIA &middot; PAPUA</span><span class="badge confirmed">CONFIRMED</span></div>
     <h2>Papua unrest toll reaches 62 dead, police say</h2>
-    <p class="body">Police confirmed Friday at least 62 killed, 69 injured and 11,111 displaced in unrest that began Tuesday after a hoax about students killed in Kendari.</p>
+    <p class="body">Police confirmed Friday at least 62 killed, 69 injured and 11,111 displaced in unrest that began Tuesday.</p>
     <p class="why"><b>WHY IT MATTERS</b> &mdash; The deadliest civil violence in years.</p>
     <p class="src">REUTERS &middot; XINHUA &middot; GUARDIAN</p>
   </div>
 
   <div class="lead">
+    <div class="num-badge">3</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#d9e6ee"/>
       <circle cx="44" cy="20" r="13" fill="#f6c440"/>
       <rect y="62" width="320" height="38" fill="#1f5f8b"/>
       <rect y="62" width="320" height="4" fill="#2f7fb0"/>
-      <rect x="96" y="46" width="128" height="18" fill="#262c36"/>
-      <rect x="150" y="30" width="34" height="16" fill="#3a4150"/>
-      <rect x="188" y="34" width="10" height="12" fill="#b2221c"/>
-      <rect x="100" y="50" width="10" height="6" fill="#f6c440"/><rect x="118" y="50" width="10" height="6" fill="#f6c440"/><rect x="136" y="50" width="10" height="6" fill="#f6c440"/>
-      <circle cx="252" cy="74" r="9" fill="#181818"/>
-      <g stroke="#181818" stroke-width="2"><line x1="252" y1="61" x2="252" y2="55"/><line x1="252" y1="87" x2="252" y2="93"/><line x1="239" y1="74" x2="233" y2="74"/><line x1="265" y1="74" x2="271" y2="74"/><line x1="243" y1="65" x2="239" y2="61"/><line x1="261" y1="65" x2="265" y2="61"/><line x1="243" y1="83" x2="239" y2="87"/><line x1="261" y1="83" x2="265" y2="87"/></g>
-      <circle cx="228" cy="58" r="7" fill="#e87a20"/><circle cx="228" cy="58" r="3.5" fill="#f6c440"/>
-      <path d="M40,70 q14,-6 28,0 q14,6 28,0 q14,-6 28,0" stroke="#bcd8e8" stroke-width="2" fill="none"/>
+      <rect x="60" y="46" width="128" height="18" fill="#262c36"/>
+      <rect x="114" y="30" width="34" height="16" fill="#3a4150"/>
+      <rect x="152" y="34" width="10" height="12" fill="#b2221c"/>
+      <rect x="64" y="50" width="10" height="6" fill="#f6c440"/><rect x="82" y="50" width="10" height="6" fill="#f6c440"/><rect x="100" y="50" width="10" height="6" fill="#f6c440"/>
+      <rect x="118" y="50" width="12" height="6" fill="#e87a20"/><rect x="134" y="50" width="12" height="6" fill="#2f7fb0"/><rect x="150" y="50" width="12" height="6" fill="#e87a20"/><rect x="166" y="50" width="12" height="6" fill="#2f7fb0"/>
+      <rect x="216" y="52" width="84" height="12" fill="#3a4150"/>
+      <rect x="252" y="40" width="24" height="12" fill="#4a5568"/>
+      <rect x="220" y="55" width="8" height="4" fill="#f6c440"/><rect x="234" y="55" width="8" height="4" fill="#f6c440"/><rect x="248" y="55" width="8" height="4" fill="#f6c440"/>
+      <circle cx="290" cy="78" r="9" fill="#181818"/>
+      <g stroke="#181818" stroke-width="2"><line x1="290" y1="65" x2="290" y2="59"/><line x1="290" y1="91" x2="290" y2="97"/><line x1="277" y1="78" x2="271" y2="78"/><line x1="303" y1="78" x2="309" y2="78"/><line x1="281" y1="69" x2="277" y2="65"/><line x1="299" y1="69" x2="303" y2="65"/><line x1="281" y1="87" x2="277" y2="91"/><line x1="299" y1="87" x2="303" y2="91"/></g>
+      <circle cx="196" cy="52" r="7" fill="#e87a20"/><circle cx="196" cy="52" r="3.5" fill="#f6c440"/>
+      <circle cx="240" cy="30" r="6" fill="#8a8880"/><circle cx="248" cy="22" r="8" fill="#787670"/>
+      <path d="M20,70 q14,-6 28,0 q14,6 28,0 q14,-6 28,0" stroke="#bcd8e8" stroke-width="2" fill="none"/>
       <path d="M180,84 q14,-6 28,0 q14,6 28,0" stroke="#bcd8e8" stroke-width="2" fill="none"/>
     </svg>
     <div class="tagrow"><span class="tag">IRAN &middot; STRAIT OF HORMUZ</span><span class="badge claim">CLAIM</span></div>
-    <h2>Tehran claims tanker hit a mine in Hormuz</h2>
+    <h2>Tehran claims more tankers hit sea mines in Hormuz</h2>
     <p class="body">Iran&rsquo;s Revolutionary Guard claimed Friday a tanker caught fire after hitting a naval mine while leaving covertly. Monitors have not verified the claim.</p>
     <p class="why"><b>WHY IT MATTERS</b> &mdash; A fifth of seaborne oil passes here.</p>
     <p class="src">AL JAZEERA &middot; REUTERS</p>
@@ -172,118 +238,45 @@
 
 </div>
 
-<!-- ============ SMALLS ============ -->
+<!-- ============ SMALLS (numbered 4–13) ============ -->
 <div class="smalls">
 
   <div class="small">
+    <div class="num-badge">4</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#cfe0ea"/>
       <polygon points="0,100 60,30 120,100" fill="#7a9ab0"/><polygon points="90,100 170,18 250,100" fill="#5d7f95"/><polygon points="220,100 280,44 320,100" fill="#7a9ab0"/>
       <rect x="30" y="58" width="260" height="26" fill="#1e6b34"/>
       <rect x="30" y="58" width="260" height="5" fill="#2f8a46"/>
       <rect x="44" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="70" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="96" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="122" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="148" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="174" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="200" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="226" y="66" width="18" height="10" fill="#ffe9a8"/><rect x="252" y="66" width="18" height="10" fill="#ffe9a8"/>
+      <circle cx="292" cy="24" r="12" fill="#f6c440"/>
       <rect x="20" y="90" width="280" height="3" fill="#4a463d"/><rect x="20" y="96" width="280" height="3" fill="#4a463d"/>
+      <rect x="140" y="38" width="40" height="16" fill="#f7f3ea" stroke="#4a463d" stroke-width="1"/><text x="160" y="50" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="9" fill="#1e6b34" text-anchor="middle">TO PYONGYANG</text>
     </svg>
     <div class="tagrow"><span class="tag">NORTH KOREA</span><span class="badge official">OFFICIAL</span></div>
     <h3>Kim returns home after China state visit</h3>
-    <p class="body">KCNA: Kim crossed home by armoured train at dawn after Xi talks in Beijing.</p>
+    <p class="body">KCNA: Kim crossed home by armoured train at dawn after Xi talks.</p>
     <p class="src">KCNA &middot; YONHAP</p>
   </div>
 
   <div class="small">
-    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#7a1f1f"/>
-      <polyline points="20,22 70,34 120,30 170,52 220,66 260,74 300,88" stroke="#ffffff" stroke-width="3" fill="none"/>
-      <circle cx="20" cy="22" r="4" fill="#f6c440"/><circle cx="120" cy="30" r="4" fill="#f6c440"/><circle cx="220" cy="66" r="4" fill="#f6c440"/><circle cx="300" cy="88" r="4" fill="#f6c440"/>
-      <text x="160" y="52" font-family="Liberation Serif, serif" font-weight="bold" font-size="30" fill="#ffffff" text-anchor="middle">&minus;5.01%</text>
-      <text x="160" y="84" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="11" fill="#f6c440" text-anchor="middle" letter-spacing="3">KOSPI &middot; 5,241.55</text>
-    </svg>
-    <div class="tagrow"><span class="tag">S. KOREA &middot; MARKETS</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h3>Kospi plunges 5.01% in AI selloff</h3>
-    <p class="body">Closed at 5,241.55 after breaking 5,600 intraday; circuit breakers tripped.</p>
-    <p class="src">YONHAP &middot; KED GLOBAL</p>
-  </div>
-
-  <div class="small">
-    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#e8e2d2"/>
-      <polygon points="80,18 240,18 160,44" fill="#8a7a5a"/>
-      <rect x="92" y="48" width="14" height="34" fill="#8a7a5a"/><rect x="122" y="48" width="14" height="34" fill="#8a7a5a"/><rect x="152" y="48" width="14" height="34" fill="#8a7a5a"/><rect x="182" y="48" width="14" height="34" fill="#8a7a5a"/><rect x="212" y="48" width="14" height="34" fill="#8a7a5a"/>
-      <rect x="80" y="82" width="160" height="8" fill="#6a5c42"/>
-      <text x="160" y="40" font-family="Liberation Serif, serif" font-weight="bold" font-size="26" fill="#0d1b3e" text-anchor="middle">6.00%</text>
-      <text x="160" y="90" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#b2221c" text-anchor="middle" letter-spacing="2">RBI &middot; +50 BPS</text>
-    </svg>
-    <div class="tagrow"><span class="tag">INDIA &middot; ECONOMY</span><span class="badge official">OFFICIAL</span></div>
-    <h3>India&rsquo;s central bank hikes rate to 6.00%</h3>
-    <p class="body">Repo rate up 50 bps &mdash; double the expected move &mdash; as inflation tops 6%.</p>
-    <p class="src">REUTERS &middot; HINDU</p>
-  </div>
-
-  <div class="small">
-    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#e9f2e4"/>
-      <polygon points="60,22 100,22 94,54 66,54" fill="#2f8a46"/>
-      <rect x="58" y="18" width="46" height="6" fill="#226e34"/>
-      <circle cx="70" cy="64" r="6" fill="#26241f"/><circle cx="94" cy="64" r="6" fill="#26241f"/>
-      <rect x="120" y="44" width="70" height="10" fill="#2f8a46"/><rect x="128" y="36" width="54" height="8" fill="#2f8a46"/>
-      <path d="M230,10 L262,22 L262,46 L246,66 L214,66 L198,46 L198,22 Z" fill="#f6c440" stroke="#c48c10" stroke-width="2"/>
-      <polyline points="230,20 230,44 240,54" stroke="#b2221c" stroke-width="2.5" fill="none"/>
-      <text x="160" y="88" font-family="Liberation Serif, serif" font-weight="bold" font-size="20" fill="#b2221c" text-anchor="middle">14M RECORDS</text>
-    </svg>
-    <div class="tagrow"><span class="tag">AUSTRALIA &middot; RETAIL</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h3>Woolworths hit twice: court loss, 14M breach</h3>
-    <p class="body">Court ruled its discounts illusory; hours later came a 14M-record breach.</p>
-    <p class="src">REUTERS &middot; ABC &middot; AAP</p>
-  </div>
-
-  <div class="small">
-    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#fdeed3"/>
-      <circle cx="86" cy="50" r="34" fill="#f7931a"/>
-      <circle cx="86" cy="50" r="28" fill="none" stroke="#fff" stroke-width="2"/>
-      <text x="86" y="62" font-family="Liberation Serif, serif" font-weight="bold" font-size="38" fill="#ffffff" text-anchor="middle">B</text>
-      <polyline points="150,28 190,40 230,34 270,62 300,74" stroke="#b2221c" stroke-width="3" fill="none"/>
-      <circle cx="300" cy="74" r="4" fill="#b2221c"/>
-      <text x="225" y="94" font-family="Liberation Serif, serif" font-weight="bold" font-size="20" fill="#b2221c" text-anchor="middle">~$51.8K</text>
-    </svg>
-    <div class="tagrow"><span class="tag">CRYPTO &middot; MARKETS</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h3>Bitcoin sinks to ~$51.8K, a two-year low</h3>
-    <p class="body">Down 12% on the day as a US quantum warning and an AI selloff hit crypto.</p>
-    <p class="src">COINDESK &middot; REUTERS</p>
-  </div>
-
-  <div class="small">
-    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="100" fill="#dbe4ee"/>
-      <rect x="20" y="20" width="150" height="52" fill="#6a7280"/>
-      <rect x="30" y="28" width="14" height="10" fill="#ffe9a8"/><rect x="52" y="28" width="14" height="10" fill="#ffe9a8"/><rect x="74" y="28" width="14" height="10" fill="#ffe9a8"/><rect x="96" y="28" width="14" height="10" fill="#ffe9a8"/><rect x="118" y="28" width="14" height="10" fill="#ffe9a8"/><rect x="140" y="28" width="14" height="10" fill="#ffe9a8"/>
-      <rect x="30" y="46" width="14" height="10" fill="#ffe9a8"/><rect x="52" y="46" width="14" height="10" fill="#ffe9a8"/><rect x="74" y="46" width="14" height="10" fill="#ffe9a8"/><rect x="96" y="46" width="14" height="10" fill="#ffe9a8"/><rect x="118" y="46" width="14" height="10" fill="#ffe9a8"/><rect x="140" y="46" width="14" height="10" fill="#ffe9a8"/>
-      <rect x="200" y="16" width="56" height="52" fill="#262c36"/>
-      <rect x="212" y="28" width="32" height="32" fill="#f6c440"/>
-      <g stroke="#262c36" stroke-width="2"><line x1="212" y1="44" x2="244" y2="44"/><line x1="228" y1="28" x2="228" y2="60"/></g>
-      <g stroke="#c48c10" stroke-width="2"><line x1="200" y1="28" x2="192" y2="28"/><line x1="200" y1="44" x2="192" y2="44"/><line x1="200" y1="60" x2="192" y2="60"/><line x1="256" y1="28" x2="264" y2="28"/><line x1="256" y1="44" x2="264" y2="44"/><line x1="256" y1="60" x2="264" y2="60"/></g>
-      <text x="160" y="88" font-family="Liberation Serif, serif" font-weight="bold" font-size="19" fill="#0d1b3e" text-anchor="middle">$265 BILLION &middot; 12 PLANTS</text>
-    </svg>
-    <div class="tagrow"><span class="tag">UNITED STATES &middot; TECH</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h3>Trump breaks ground on TSMC&rsquo;s $265bn plant</h3>
-    <p class="body">Trump joined TSMC&rsquo;s chairman in Phoenix to break ground on its fifth US fab.</p>
-    <p class="src">REUTERS &middot; AP</p>
-  </div>
-
-  <div class="small">
+    <div class="num-badge">5</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#e6ecf2"/>
-      <rect x="40" y="58" width="30" height="26" fill="#1e5aa0"/><rect x="85" y="46" width="30" height="38" fill="#2f7fb0"/><rect x="130" y="52" width="30" height="32" fill="#1e5aa0"/><rect x="175" y="34" width="30" height="50" fill="#2f7fb0"/><rect x="220" y="24" width="30" height="60" fill="#0d1b3e"/>
+      <rect x="40" y="30" width="30" height="54" fill="#2f7fb0"/><rect x="85" y="22" width="30" height="62" fill="#1e5aa0"/><rect x="130" y="38" width="30" height="46" fill="#2f7fb0"/><rect x="175" y="48" width="30" height="36" fill="#b2221c"/><rect x="220" y="58" width="30" height="26" fill="#b2221c"/>
+      <polyline points="55,28 100,20 145,36 190,46 235,56" stroke="#b2221c" stroke-width="3" fill="none"/>
+      <polygon points="235,56 224,54 232,66" fill="#b2221c"/>
       <line x1="30" y1="84" x2="270" y2="84" stroke="#4a463d" stroke-width="2"/>
-      <text x="160" y="26" font-family="Liberation Serif, serif" font-weight="bold" font-size="15" fill="#0d1b3e" text-anchor="middle">~92,000 PAYROLLS EXPECTED</text>
+      <text x="160" y="20" font-family="Liberation Serif, serif" font-weight="bold" font-size="16" fill="#b2221c" text-anchor="middle">&minus;6,000 JOBS &middot; 4.0%</text>
     </svg>
-    <div class="tagrow"><span class="tag">UNITED STATES &middot; ECONOMY</span><span class="badge today">TODAY</span></div>
-    <h3>November jobs report due at 13:30 UTC</h3>
-    <p class="body">92,000 payrolls, 4.1% jobless expected &mdash; the last read before the Fed.</p>
-    <p class="src">BLS &middot; CNBC</p>
+    <div class="tagrow"><span class="tag">UNITED STATES &middot; ECONOMY</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>US sheds 6,000 jobs in shock miss</h3>
+    <p class="body">Payrolls fell in November, far short of the 90,000 expected; jobless rate 4.0%.</p>
+    <p class="src">BLS &middot; REUTERS</p>
   </div>
 
   <div class="small">
+    <div class="num-badge">6</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#e8e0d0"/>
       <rect x="20" y="40" width="280" height="44" fill="#4a5a6a"/>
@@ -291,29 +284,68 @@
       <rect x="20" y="14" width="280" height="20" fill="#b2221c"/>
       <text x="160" y="29" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="4">GENERAL STRIKE</text>
       <rect x="20" y="90" width="280" height="3" fill="#4a463d"/>
+      <circle cx="292" cy="52" r="8" fill="#f6c440"/><circle cx="292" cy="52" r="3" fill="#b2221c"/>
     </svg>
     <div class="tagrow"><span class="tag">ITALY &middot; LABOUR</span><span class="badge confirmed">CONFIRMED</span></div>
     <h3>General strike halts Italy for 24 hours</h3>
-    <p class="body">The walkout hit high-speed rail, transit, ports, schools and clinics.</p>
+    <p class="body">The walkout hit high-speed rail, transit, ports and schools.</p>
     <p class="src">REUTERS</p>
   </div>
 
   <div class="small">
+    <div class="num-badge">7</div>
+    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="100" fill="#e9f2e4"/>
+      <polygon points="60,22 100,22 94,54 66,54" fill="#2f8a46"/>
+      <rect x="58" y="18" width="46" height="6" fill="#226e34"/>
+      <circle cx="70" cy="64" r="6" fill="#26241f"/><circle cx="94" cy="64" r="6" fill="#26241f"/>
+      <rect x="120" y="44" width="70" height="10" fill="#2f8a46"/><rect x="128" y="36" width="54" height="8" fill="#2f8a46"/>
+      <path d="M230,10 L262,22 L262,46 L246,66 L214,66 L198,46 L198,22 Z" fill="#f6c440" stroke="#8a6408" stroke-width="2"/>
+      <polyline points="230,20 230,44 240,54" stroke="#b2221c" stroke-width="2.5" fill="none"/>
+      <text x="160" y="88" font-family="Liberation Serif, serif" font-weight="bold" font-size="20" fill="#b2221c" text-anchor="middle">14M RECORDS</text>
+    </svg>
+    <div class="tagrow"><span class="tag">AUSTRALIA &middot; RETAIL</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>Woolworths hit twice: court loss, 14M breach</h3>
+    <p class="body">Court ruled its discounts illusory; then came a 14M-record breach.</p>
+    <p class="src">REUTERS &middot; ABC &middot; AAP</p>
+  </div>
+
+  <div class="small">
+    <div class="num-badge">8</div>
+    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="100" fill="#3a4a5a"/>
+      <circle cx="80" cy="34" r="22" fill="#5d7f95"/><circle cx="110" cy="28" r="18" fill="#7a9ab0"/><circle cx="140" cy="36" r="16" fill="#5d7f95"/>
+      <circle cx="240" cy="30" r="20" fill="#4a5a6a"/><circle cx="268" cy="36" r="14" fill="#5d7f95"/>
+      <g stroke="#f6c440" stroke-width="3"><polyline points="90,62 80,74 92,74 82,88" fill="none"/><polyline points="250,58 240,70 252,70 242,84" fill="none"/></g>
+      <rect y="76" width="320" height="24" fill="#1f5f8b"/>
+      <rect x="30" y="82" width="60" height="8" fill="#2f7fb0"/><rect x="120" y="86" width="80" height="8" fill="#2f7fb0"/><rect x="230" y="82" width="60" height="8" fill="#2f7fb0"/>
+      <rect x="140" y="80" width="36" height="10" fill="#b2221c"/><rect x="148" y="76" width="20" height="6" fill="#b2221c"/><circle cx="148" cy="90" r="4" fill="#181818"/><circle cx="168" cy="90" r="4" fill="#181818"/>
+      <text x="160" y="20" font-family="Liberation Serif, serif" font-weight="bold" font-size="17" fill="#ffffff" text-anchor="middle">EUR 112bn HIT</text>
+    </svg>
+    <div class="tagrow"><span class="tag">EUROPE &middot; CLIMATE</span><span class="badge official">OFFICIAL</span></div>
+    <h3>Extreme weather to cost Europe EUR 112bn</h3>
+    <p class="body">ECB-linked study says heat and floods cut output; EUR 304bn by 2030.</p>
+    <p class="src">GUARDIAN &middot; ST</p>
+  </div>
+
+  <div class="small">
+    <div class="num-badge">9</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#eef2f7"/>
       <rect x="24" y="18" width="44" height="44" fill="#b2221c"/>
       <rect x="40" y="26" width="12" height="28" fill="#ffffff"/><rect x="32" y="34" width="28" height="12" fill="#ffffff"/>
       <polyline points="90,70 130,58 170,64 210,34 250,42 290,18" stroke="#1e5aa0" stroke-width="3" fill="none"/>
       <circle cx="290" cy="18" r="4" fill="#b2221c"/>
-      <text x="190" y="86" font-family="Liberation Serif, serif" font-weight="bold" font-size="20" fill="#b2221c" text-anchor="middle">3,834 A DAY</text>
+      <text x="190" y="90" font-family="Liberation Serif, serif" font-weight="bold" font-size="18" fill="#b2221c" text-anchor="middle">3,834 A DAY</text>
     </svg>
     <div class="tagrow"><span class="tag">UNITED KINGDOM &middot; HEALTH</span><span class="badge official">OFFICIAL</span></div>
     <h3>England flu patients hit record 3,834 a day</h3>
-    <p class="body">Flu patients averaged 3,834 a day, double last year, straining NHS hospitals.</p>
+    <p class="body">Flu patients averaged 3,834 a day, double last year.</p>
     <p class="src">GUARDIAN &middot; NHS</p>
   </div>
 
   <div class="small">
+    <div class="num-badge">10</div>
     <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="100" fill="#fde9c8"/>
       <circle cx="90" cy="50" r="26" fill="#e87a20"/>
@@ -330,96 +362,151 @@
     <p class="src">BOM &middot; GUARDIAN</p>
   </div>
 
+  <div class="small">
+    <div class="num-badge">11</div>
+    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="100" fill="#e8e2d2"/>
+      <polygon points="100,14 220,14 200,30 120,30" fill="#8a7a5a"/>
+      <rect x="110" y="30" width="12" height="40" fill="#8a7a5a"/><rect x="138" y="30" width="12" height="40" fill="#8a7a5a"/><rect x="166" y="30" width="12" height="40" fill="#8a7a5a"/><rect x="194" y="30" width="12" height="40" fill="#8a7a5a"/>
+      <rect x="96" y="70" width="128" height="8" fill="#6a5c42"/>
+      <rect x="96" y="78" width="128" height="8" fill="#6a5c42"/>
+      <rect x="252" y="14" width="44" height="44" fill="#b2221c"/>
+      <text x="274" y="42" font-family="Liberation Serif, serif" font-weight="bold" font-size="20" fill="#ffffff" text-anchor="middle">5</text>
+      <rect x="56" y="14" width="26" height="16" fill="#b2221c"/><rect x="56" y="14" width="26" height="2" fill="#ffffff"/><rect x="56" y="18" width="26" height="2" fill="#ffffff"/><rect x="56" y="22" width="26" height="2" fill="#ffffff"/><rect x="56" y="26" width="26" height="2" fill="#ffffff"/><rect x="56" y="14" width="10" height="8" fill="#1e5aa0"/>
+      <line x1="56" y1="14" x2="56" y2="44" stroke="#4a463d" stroke-width="2"/>
+      <g stroke="#4a463d" stroke-width="2"><line x1="40" y1="20" x2="40" y2="44"/><line x1="28" y1="44" x2="52" y2="44"/><path d="M28,44 a12,12 0 0 0 24,0" fill="none"/><line x1="40" y1="20" x2="40" y2="14"/><circle cx="40" cy="12" r="3" fill="#4a463d"/></g>
+      <text x="160" y="90" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="11" fill="#b2221c" text-anchor="middle" letter-spacing="3">SENTENCING</text>
+    </svg>
+    <div class="tagrow"><span class="tag">UNITED STATES &middot; JUSTICE</span><span class="badge today">TODAY</span></div>
+    <h3>Ex-NSA chief John Bolton faces sentencing today</h3>
+    <p class="body">Faces up to 5 years in Maryland after his Espionage Act plea.</p>
+    <p class="src">DOJ &middot; AL JAZEERA</p>
+  </div>
+
+  <div class="small">
+    <div class="num-badge">12</div>
+    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="100" fill="#e8dcc8"/>
+      <circle cx="272" cy="24" r="14" fill="#f6c440"/>
+      <rect x="40" y="44" width="150" height="40" fill="#f7f3ea" stroke="#8a7a5a" stroke-width="1"/>
+      <polygon points="36,46 115,28 194,46" fill="#b2221c"/>
+      <rect x="52" y="56" width="34" height="28" fill="#ffffff" stroke="#b2221c" stroke-width="1"/>
+      <rect x="66" y="60" width="6" height="20" fill="#b2221c"/><rect x="60" y="66" width="18" height="6" fill="#b2221c"/>
+      <rect x="110" y="56" width="14" height="14" fill="#7a9ab0"/><rect x="134" y="56" width="14" height="14" fill="#7a9ab0"/><rect x="158" y="56" width="14" height="14" fill="#7a9ab0"/>
+      <rect x="230" y="30" width="40" height="10" fill="#4a463d"/><rect x="244" y="24" width="12" height="6" fill="#4a463d"/><circle cx="234" cy="42" r="3" fill="#4a463d"/><circle cx="266" cy="42" r="3" fill="#4a463d"/>
+      <rect y="84" width="320" height="16" fill="#c9b896"/>
+      <rect x="8" y="66" width="26" height="18" fill="#f7f3ea" stroke="#8a7a5a" stroke-width="1"/><polygon points="6,68 21,60 34,68" fill="#b2221c"/>
+      <circle cx="292" cy="66" r="6" fill="#d8c9a0"/><circle cx="300" cy="60" r="8" fill="#d8c9a0"/>
+      <text x="160" y="90" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#4a463d" text-anchor="middle" letter-spacing="2">AID SITE HIT</text>
+    </svg>
+    <div class="tagrow"><span class="tag">SUDAN &middot; AFRICA / UN</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>UN condemns Darfur drone strike on aid house</h3>
+    <p class="body">Guterres demands accountability after a drone struck CARE&rsquo;s Nyala site.</p>
+    <p class="src">UN &middot; AL JAZEERA</p>
+  </div>
+
+  <div class="small">
+    <div class="num-badge">13</div>
+    <svg class="scene" viewBox="0 0 320 100" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="100" fill="#cfe0ea"/>
+      <circle cx="60" cy="24" r="14" fill="#f6c440"/>
+      <polygon points="60,44 200,44 170,62 40,62" fill="#f7f3ea"/>
+      <rect x="60" y="44" width="140" height="18" fill="#e8e0cc"/>
+      <rect x="70" y="48" width="10" height="6" fill="#1e5aa0"/><rect x="88" y="48" width="10" height="6" fill="#1e5aa0"/><rect x="106" y="48" width="10" height="6" fill="#1e5aa0"/><rect x="124" y="48" width="10" height="6" fill="#1e5aa0"/><rect x="142" y="48" width="10" height="6" fill="#1e5aa0"/><rect x="160" y="48" width="10" height="6" fill="#1e5aa0"/>
+      <polygon points="200,44 232,34 232,62 200,62" fill="#d8dce6"/>
+      <polygon points="232,34 252,26 252,62 232,62" fill="#b2221c"/>
+      <rect x="40" y="62" width="160" height="4" fill="#4a463d"/>
+      <rect x="80" y="66" width="8" height="10" fill="#26241f"/><rect x="150" y="66" width="8" height="10" fill="#26241f"/>
+      <rect x="6" y="44" width="14" height="18" fill="#5d7f95"/><rect x="22" y="38" width="12" height="24" fill="#4a6a80"/><rect x="288" y="40" width="16" height="22" fill="#5d7f95"/>
+      <rect x="240" y="70" width="56" height="14" fill="#f6c440"/><rect x="240" y="70" width="56" height="5" fill="#f6c440"/><rect x="240" y="75" width="56" height="4" fill="#1e5aa0"/><rect x="240" y="79" width="56" height="5" fill="#b2221c"/>
+      <text x="268" y="90" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#4a463d" text-anchor="middle">EXILE ENDS</text>
+    </svg>
+    <div class="tagrow"><span class="tag">VENEZUELA &middot; AMERICAS</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>Opposition leader Gonz&aacute;lez returns from exile</h3>
+    <p class="body">2024 vote winner returns to Caracas after two years in Spain.</p>
+    <p class="src">AP &middot; AL JAZEERA</p>
+  </div>
+
 </div>
 
-<!-- ============ NUMBERS STRIP ============ -->
-<div class="numbers">
-  <div class="num"><div class="v">62</div><div class="l">PAPUA DEAD</div></div>
-  <div class="num"><div class="v">&minus;5.01%</div><div class="l">KOSPI CLOSE</div></div>
-  <div class="num"><div class="v">6.00%</div><div class="l">RBI REPO RATE</div></div>
-  <div class="num"><div class="v">14M</div><div class="l">WOOLWORTHS RECORDS</div></div>
-  <div class="num"><div class="v">33</div><div class="l">KYIV DEAD IN 3 DAYS</div></div>
-  <div class="num"><div class="v">40&deg;C</div><div class="l">SYDNEY HEAT PEAK</div></div>
-</div>
-
-<!-- ============ BOTTOM: BRIEFS + SIDEBAR ============ -->
+<!-- ============ BOTTOM: BRIEFS 14–32 + MAP SIDEBAR ============ -->
 <div class="bottom">
   <div class="briefs">
-    <h4>THE REST OF THE DAY</h4>
+    <h4>THE DAY IN BRIEF &middot; 14&ndash;32</h4>
     <div class="briefcols">
       <div class="briefcol">
-        <div class="brief"><b>UNITED STATES</b> &mdash; Bolton faces sentencing; prosecutors seek 5 years <span class="s">DOJ</span></div>
-        <div class="brief"><b>SUDAN</b> &mdash; UN condemns drone strike on CARE site in Nyala <span class="s">UN</span></div>
-        <div class="brief"><b>VENEZUELA</b> &mdash; Gonz&aacute;lez ends two-year exile, back in Caracas <span class="s">AP</span></div>
-        <div class="brief"><b>SWITZERLAND</b> &mdash; Gukesh trails Sindarov 3&ndash;5; Game 9 today <span class="s">FIDE</span></div>
-        <div class="brief"><b>AUSTRALIA</b> &mdash; Monash IVF hacked; patient data stolen <span class="s">ABC</span></div>
-        <div class="brief"><b>SPACE</b> &mdash; Falcon 9 to fly CHORUS radar satellites today <span class="s">BARCHART</span></div>
-        <div class="brief"><b>EUROPE</b> &mdash; Weather to cost &euro;112bn in 2026, &euro;304bn by 2030 <span class="s">GUARDIAN</span></div>
-        <div class="brief"><b>LONDON</b> &mdash; Britain hits Russia&rsquo;s space networks <span class="s">REUTERS</span></div>
-        <div class="brief"><b>WEST BANK</b> &mdash; Israel razes six settler outposts <span class="s">REUTERS</span></div>
-        <div class="brief"><b>UNITED STATES</b> &mdash; Trump signs law speeding energy builds <span class="s">AP</span></div>
+        <p class="brief"><span class="n">14</span> &middot; <b>Gukesh</b> is chess champion again, beats Nakamura in Geneva. <span class="s">CHESS.COM</span></p>
+        <p class="brief"><span class="n">15</span> &middot; <b>Monash</b> study: 8% drop in breast cancer screenings after COVID. <span class="s">AAP</span></p>
+        <p class="brief"><span class="n">16</span> &middot; <b>SpaceX</b> launches CHORUS from the Cape at 12:55 UTC. <span class="s">SPACEX</span></p>
+        <p class="brief"><span class="n">17</span> &middot; <b>Britain</b> fires laser at RAF drones in live-fire test. <span class="s">BBC</span></p>
+        <p class="brief"><span class="n">18</span> &middot; <b>Israel</b> approves 19 West Bank outposts. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">19</span> &middot; <b>Moscow</b> warns US as Ukraine backs strike ban. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">20</span> &middot; <b>Germany</b> sends IRIS-T missile systems to Ukraine. <span class="s">REUTERS</span></p>
       </div>
       <div class="briefcol">
-        <div class="brief"><b>SOUTH ASIA</b> &mdash; Bangladesh urges India to start Ganga talks <span class="s">HINDU</span></div>
-        <div class="brief"><b>MAGHREB</b> &mdash; UNESCO backs Algeria mosaic; Morocco row <span class="s">AL JAZEERA</span></div>
-        <div class="brief"><b>GLOBAL</b> &mdash; UNDP warns human progress has stalled <span class="s">UNDP</span></div>
-        <div class="brief"><b>EUROPE</b> &mdash; EU and France widen checks on 670 shadow ships <span class="s">FRANCE DIPL.</span></div>
-        <div class="brief"><b>RUSSIA&ndash;US</b> &mdash; Moscow warns US over journalist held <span class="s">STRAITS TIMES</span></div>
-        <div class="brief"><b>EUROPE</b> &mdash; Germany sends more IRIS-T missiles to Kyiv <span class="s">RT&Eacute;</span></div>
-        <div class="brief"><b>NIGERIA</b> &mdash; Boko Haram attack kills nine travellers <span class="s">REUTERS</span></div>
-        <div class="brief"><b>GAMBIA</b> &mdash; <b>TOMORROW:</b> Barrow seeks third term; 1.15M to vote <span class="s">AP</span></div>
-        <div class="brief"><b>CULTURE</b> &mdash; Hanukkah begins at sundown; first candle tonight <span class="s">HEBCAL</span></div>
+        <p class="brief"><span class="n">21</span> &middot; <b>Nigeria</b> deploys troops after deadly attacks. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">22</span> &middot; <b>Gambia</b> votes tomorrow in a close race. <span class="s">AFP</span></p>
+        <p class="brief"><span class="n">23</span> &middot; <b>Hanukkah</b> starts Dec 14, as synagogues up security. <span class="s">AP</span></p>
+        <p class="brief"><span class="n">24</span> &middot; <b>KOSPI</b> falls 5.01% as Korean stocks tumble. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">25</span> &middot; <b>RBI</b> cuts to 6.00%, says growth will stay strong. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">26</span> &middot; <b>Bitcoin</b> at ~$51.8K after last month&rsquo;s record. <span class="s">REUTERS</span></p>
+        <p class="brief"><span class="n">27</span> &middot; <b>TSMC</b> breaks ground on $265bn Phoenix plant. <span class="s">AP</span></p>
+      </div>
+      <div class="briefcol">
+        <p class="brief"><span class="n">28</span> &middot; <b>Duterte</b> on day 49 of her trial: VP testifies Friday. <span class="s">PHILSTAR</span></p>
+        <p class="brief"><span class="n">29</span> &middot; <b>F1:</b> Verstappen 1:26.381 fastest in Abu Dhabi practice. <span class="s">FORMULA 1</span></p>
+        <p class="brief"><span class="n">30</span> &middot; <b>Canada</b> adds 23,900 jobs, jobless rate 6.4%. <span class="s">STATS CAN</span></p>
+        <p class="brief"><span class="n">31</span> &middot; <b>Gaza</b> floods: 20,000 tents swamped as storm goes on. <span class="s">UN</span></p>
+        <p class="brief"><span class="n">32</span> &middot; <b>EU</b> sanctions shadow-fleet ships. <span class="s">REUTERS</span></p>
       </div>
     </div>
   </div>
 
   <div class="sidebar">
-    <h4>WHERE IT HAPPENED</h4>
-    <svg class="map" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="150" fill="#c4d6e2"/>
-      <g fill="#a8bd97" stroke="#7a8a6a" stroke-width="1">
-        <polygon points="4,36 16,24 38,16 62,18 82,26 88,36 80,46 70,50 62,60 50,64 36,58 22,52 8,44"/>
-        <polygon points="80,10 94,8 98,16 86,20"/>
-        <polygon points="56,72 72,66 86,74 90,88 82,106 70,112 60,96 54,82"/>
-        <polygon points="144,62 164,50 186,52 200,62 202,78 194,96 178,106 164,94 152,78 144,68"/>
-        <polygon points="146,32 164,22 180,24 186,32 178,42 160,44 150,38"/>
-        <polygon points="200,28 232,16 268,14 306,22 314,34 300,48 282,56 252,58 224,52 208,42 200,34"/>
-        <polygon points="250,66 260,62 268,68 260,74"/>
-        <polygon points="270,70 282,66 288,72 278,78"/>
-        <polygon points="262,96 290,92 300,100 290,110 268,108"/>
-        <polygon points="150,26 156,22 158,30 152,32"/>
-        <polygon points="298,40 304,34 308,42 302,48"/>
-        <polygon points="304,116 310,112 312,120 306,122"/>
+    <h4>WORLD MAP &middot; PINS MATCH STORIES 1&ndash;13</h4>
+    <svg class="map" viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice">
+      <rect width="340" height="150" fill="#c4d6e2"/>
+      <g fill="#e8e4d8" stroke="#8a8a7a" stroke-width="0.6">
+        <polygon points="12,42 26,28 44,20 70,16 96,22 100,32 94,44 82,52 64,52 52,48 34,44 16,46"/>
+        <polygon points="58,60 66,74 62,86 54,78"/>
+        <polygon points="80,8 94,6 98,14 86,18"/>
+        <polygon points="64,84 80,78 94,86 98,100 90,118 78,124 68,108 60,92"/>
+        <polygon points="162,64 186,56 206,62 216,76 210,96 198,114 186,110 174,94 164,78"/>
+        <polygon points="170,34 186,26 202,30 200,40 188,44 176,42 168,36"/>
+        <polygon points="206,32 242,18 282,16 312,24 322,38 302,52 282,58 262,52 242,58 226,48 212,42"/>
+        <polygon points="276,70 292,68 296,76 284,80"/>
+        <polygon points="296,88 318,84 330,92 322,100 300,100"/>
+        <polygon points="306,40 314,36 316,44 308,48"/>
+        <polygon points="286,106 306,100 322,108 316,122 300,124 288,116"/>
       </g>
       <g font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="8" fill="#ffffff" text-anchor="middle">
-        <g><circle cx="182" cy="33" r="6.5" fill="#b2221c"/><text x="182" y="36">1</text></g>
-        <g><circle cx="285" cy="77" r="6.5" fill="#b2221c"/><text x="285" y="80">2</text></g>
-        <g><circle cx="210" cy="53" r="6.5" fill="#b2221c"/><text x="210" y="56">3</text></g>
-        <g><circle cx="264" cy="34" r="6.5" fill="#b2221c"/><text x="264" y="37">4</text></g>
-        <g><circle cx="280" cy="48" r="6.5" fill="#b2221c"/><text x="280" y="51">5</text></g>
-        <g><circle cx="222" cy="50" r="6.5" fill="#b2221c"/><text x="222" y="53">6</text></g>
-        <g><circle cx="296" cy="106" r="6.5" fill="#b2221c"/><text x="296" y="109">7</text></g>
-        <g><circle cx="60" cy="47" r="6.5" fill="#b2221c"/><text x="60" y="50">9</text></g>
-        <g><circle cx="92" cy="43" r="6.5" fill="#b2221c"/><text x="92" y="46">10</text></g>
-        <g><circle cx="176" cy="44" r="6.5" fill="#b2221c"/><text x="176" y="47">11</text></g>
-        <g><circle cx="156" cy="30" r="6.5" fill="#b2221c"/><text x="156" y="33">12</text></g>
-        <g><circle cx="278" cy="98" r="6.5" fill="#b2221c"/><text x="278" y="101">13</text></g>
+        <g><circle cx="199" cy="40" r="6.5" fill="#b2221c"/><text x="199" y="42.8">1</text></g>
+        <g><circle cx="301" cy="94" r="6.5" fill="#b2221c"/><text x="301" y="96.8">2</text></g>
+        <g><circle cx="223" cy="64" r="6.5" fill="#b2221c"/><text x="223" y="66.8">3</text></g>
+        <g><circle cx="289" cy="51" r="6.5" fill="#b2221c"/><text x="289" y="53.8">4</text></g>
+        <g><circle cx="88" cy="42" r="6.5" fill="#b2221c"/><text x="88" y="44.8">5</text></g>
+        <g><circle cx="180" cy="42" r="6.5" fill="#b2221c"/><text x="180" y="44.8">6</text></g>
+        <g><circle cx="300" cy="112" r="6.5" fill="#b2221c"/><text x="300" y="114.8">7</text></g>
+        <g><circle cx="174" cy="38" r="6.5" fill="#b2221c"/><text x="174" y="40.8">8</text></g>
+        <g><circle cx="178" cy="34" r="6.5" fill="#b2221c"/><text x="178" y="36.8">9</text></g>
+        <g><circle cx="318" cy="124" r="6.5" fill="#b2221c"/><text x="318" y="126.8">10</text></g>
+        <g><circle cx="80" cy="50" r="6.5" fill="#b2221c"/><text x="80" y="52.8">11</text></g>
+        <g><circle cx="194" cy="78" r="6.5" fill="#b2221c"/><text x="194" y="80.8">12</text></g>
+        <g><circle cx="92" cy="84" r="6.5" fill="#b2221c"/><text x="92" y="86.8">13</text></g>
       </g>
     </svg>
-    <div class="mapkey"><b>1</b> Kyiv &middot; <b>2</b> Papua &middot; <b>3</b> Hormuz &middot; <b>4</b> Pyongyang &middot; <b>5</b> Seoul &middot; <b>6</b> Mumbai &middot; <b>7</b> Sydney &middot; <b>8</b> Bitcoin: global markets &middot; <b>9</b> Phoenix &middot; <b>10</b> Washington &middot; <b>11</b> Rome &middot; <b>12</b> London &middot; <b>13</b> Sydney</div>
+    <p class="mapkey"><b>1</b> Kyiv &middot; <b>2</b> Papua &middot; <b>3</b> Hormuz &middot; <b>4</b> Pyongyang &middot; <b>5</b> Washington &middot; <b>6</b> Rome &middot; <b>7</b> Sydney &middot; <b>8</b> Paris &middot; <b>9</b> London &middot; <b>10</b> Sydney &middot; <b>11</b> Washington &middot; <b>12</b> Nyala &middot; <b>13</b> Caracas</p>
+
     <div class="datecheck">
-      <h5>DATE CHECK &mdash; NOT 4 DECEMBER, LEFT OUT</h5>
-      <p>Huang Senate hearing &middot; India parliament vote &middot; Europa Clipper flyby &middot; Nepal 3,915 missing &middot; EU Meta scam-ads &middot; Carney 2030 target &middot; T&uuml;rkiye &Ccedil;orum quake &middot; Gaza tent flood death &mdash; <b>all 3 Dec</b>. Gambia votes <b>Sat 5 Dec</b> &mdash; previewed, not today.</p>
+      <h5>DATE CHECK &middot; EVERY STORY FROM FRIDAY 4 DECEMBER 2026</h5>
+      <p><b>One day only.</b> Only news dated Friday 4 December 2026, or first reported on it. <b>Kyiv:</b> the 33 deaths are the toll of the three days before the mourning day. <b>Hormuz:</b> the mine claim is Iran&rsquo;s own claim &mdash; labelled CLAIM, unverified by monitors. <b>Gambia</b> votes Dec 5; <b>Hanukkah</b> starts Dec 14. No story is dated before Dec 4.</p>
     </div>
   </div>
 </div>
 
 <!-- ============ FOOTER ============ -->
-<div class="footer">
-  <div><b>THE WORLD TODAY</b> &middot; FRIDAY 4 DECEMBER 2026 &middot; ALL 32 STORIES REPORTED FRIDAY 4 DECEMBER 2026</div>
-  <div>SOURCES: BBC &middot; AP &middot; REUTERS &middot; KCNA &middot; AFP &middot; GUARDIAN &middot; NHS &middot; UN &middot; FIDE &middot; YONHAP &middot; ASX</div>
-</div>
-
-<script>document.title = "H:" + document.documentElement.scrollHeight;</script>
+<div class="footer"><span><b>32 STORIES</b> &middot; 6 REGIONS &middot; 13 PINNED LOCATIONS</span><span>FRIDAY 4 DECEMBER 2026</span><span>All times UTC</span></div>
+<div class="legend"><b>CONFIRMED</b> = verified by multiple sources &nbsp;&middot;&nbsp; <b>OFFICIAL</b> = official source &nbsp;&middot;&nbsp; <b>CLAIM</b> = one party&rsquo;s claim, unverified &nbsp;&middot;&nbsp; <b>TODAY</b> = event happening today</div>
+<script>document.title = 'H:' + document.documentElement.scrollHeight;</script>
 </body>
 </html>
