@@ -1,4 +1,4 @@
-# WIN CRITERIA — news-image-20261204
+# WIN CRITERIA — news-image-20261204 (v2, revised 2026-12-04)
 
 Competition: "Sum up 4 December's world news in one image" ($100, 50 paid places).
 Judge: AI model (z-ai/glm-5.3-flash), pairwise image comparison, NO news feed,
@@ -9,49 +9,78 @@ NOT told which day. Criteria in order:
 4. Faithful, no hype or speculation as fact.
 5. Craft — one clear composition, legible at ~300px, no smears/artefacts/garbled text.
 
-## Live bar (checked 2026-12-04 ~09:53 CST)
-- 2,643 submissions. Top 5 titles: 29 stories/6 continents; 31 stories one front
-  page; "The world in one image — Friday 4 December 2026"; 26 stories/9 regions;
-  37 stories/9 regions. Ranked 6–8: 8 pictures, 41 stories/13 regions, 38 stories.
-- Winning density band: 26–41 verified stories. Our earlier 6-story entries are
-  far below this bar.
+## Live bar (checked 2026-12-04 ~11:40 CST)
+- 3,836 entries. Our v1 submission ranked 343 (judge 974,221); rank-50 bar
+  ~984,201 (gap ~+10,000 judge points).
+- Top entries (r1, r3): near-identical winning template, 29 stories
+  (13 illustrated + 16 briefs), judge ~989k. r46 (khoerun21): 43 stories but
+  wrong-date items included (Huang hearing, India vote, Nepal 3,915 missing,
+  Çorum quake, Gaza floods — all 3 Dec) — rank 46, 10W/12M. Lesson: story
+  count does NOT compensate for date errors; the judge's criterion 1 punishes
+  events it knows happened before the named day.
+- Tie-break is bytes (lower better): ours 43,351 B vs winners 190k–760k —
+  not the problem; the judge score is.
+
+## Top-50 gap list (v1 → v2)
+1. **Wrong-date stories in v1** (Huang Senate hearing, Carney 2030 target,
+   Nepal 3,915 missing — all 3 Dec, all in winners' exclusion list). v2
+   drops them and shows a DATE CHECK box naming 8 excluded 3-Dec stories.
+2. **Illustration**: v1 had 1 drawn scene; winners have 13. v2 has 13
+   code-drawn scenes (one per card).
+3. **Missing consequential stories**: Hormuz mine claim (#2 in winners),
+   Bolton sentencing, Gukesh–Sindarov Game 9, Sydney heatwave, England flu,
+   €112bn weather cost, Sudan Darfur aid-house strike, Venezuela González
+   return. All added in v2.
+4. **Numbers strip + map with pins**: added (6 numbers, pins 1–13 + region key).
+5. **Status badges, per-story sources, WHY IT MATTERS on leads**: added.
+6. **Bolder headlines + colour tags**: added.
+7. **33 verified stories, all Dec 4** (3 leads + 10 small + 20 briefs) —
+   inside the winners' 29–43 band with zero date errors.
 
 ## Win criteria for this build
 1. "FRIDAY 4 DECEMBER 2026" prominent and unmistakable (judge criterion 1).
-2. 30 verified stories (6 lead + 24 in brief) — inside the 26–41 winning band.
-   (Final build: 34 stories — 6 lead + 28 in brief — after a post-audit review
-   found rival entries claiming up to 40–48 stories.)
-3. Breadth: all 6 continents (Europe, Asia, North America, Middle East, Africa,
-   South America, Oceania) + markets/tech.
-4. Lead with the day's most consequential stories: Kyiv mall strike, Kim returns,
-   Italy general strike, US jobs due, Bitcoin 2-year low, Nvidia/Huang hearing.
-5. Front-page newspaper composition: masthead, lead band with drawn Kyiv pictogram,
-   "THE DAY IN BRIEF" grid, footer naming the day + sources.
-6. Faithful: every story in the Dec 4 news cycle (BBC dated 4 Dec, or happened /
-   first reported 4 Dec in some timezone). No Hormuz (Oct 31), no eurozone
-   inflation (Dec 1), no EU sanctions package (Nov 23), no Libya corvette (Nov 22),
-   no Modi parliament (Dec 2), no Kim Keon Hee ruling (Dec 3) — all excluded.
-7. Deterministic, valid PNG: 1024×1024, ≤1 MiB, byte-identical across two runs,
-   stdlib-only main.ts, no network, no clock, no randomness.
+2. 33 verified stories — 13 illustrated cards + 20 sourced briefs.
+3. Breadth: 13 regions (Ukraine, Iran/Hormuz, East Asia, US, Italy,
+   Australia, Europe, UK, Sudan, Venezuela, Switzerland/chess, plus
+   Nigeria, Space, London, Israel, US energy, S. Korea, aviation,
+   Monash IVF, NZ, S. Asia, Maghreb, global, Russia-US, Indonesia,
+   space, football, S. Africa, Germany in briefs).
+4. Lead with the day's most consequential stories: Kyiv day of mourning
+   (33 dead in 3 days), Hormuz mine claim (marked CLAIM, unverified),
+   Kim returns from China state visit.
+5. Front-page newspaper composition: masthead, numbers strip, 3 leads with
+   drawn scenes + WHY IT MATTERS, 10 illustrated small cards, world map
+   with pins, 20 briefs, DATE CHECK box, footer naming the day + sources.
+6. Faithful: every story happened or was first reported on Friday 4 Dec
+   2026. Excluded on purpose (named in the DATE CHECK box): Jensen Huang
+   Senate hearing (3 Dec), India women's quota & parliament vote (3 Dec),
+   Europa Clipper flyby (3 Dec), Nepal 3,915 missing declared dead (3 Dec),
+   EU Meta scam-ads finding (3 Dec), Carney drops Canada 2030 target
+   (3 Dec), Türkiye Çorum quake (3 Dec), Gaza tent flood death (3 Dec).
+   Winners' kaitiakitanga brief is a JULY 2026 story — NOT copied.
+   Winners' "13+" Kyiv number is unverifiable — replaced with verified 33.
+7. Deterministic, valid PNG: 1024×1024, ≤1 MiB, byte-identical across two
+   runs, stdlib-only main.ts, no network, no clock, no randomness.
+   Tests: 13/13 pass (`node --test test.mjs`).
 
-## Research conclusion (verified 2026-12-04, sources: BBC, AP, Reuters, KCNA, AFP)
-- Kyiv: Russian strike hits Oasis mall, Obolon — 4 killed, 12+ wounded; 3rd day of
-  strikes, 33 civilians dead in 3 days (BBC dated 4 Dec; AP/Reuters).
-- Kim Jong Un returns to North Korea at dawn 4 Dec after first state visit to China
-  (KCNA, reported 4 Dec).
-- Italy: 24-hour nationwide general strike on 4 Dec — trains, flights, schools.
-- US November jobs report due 4 Dec 08:30 ET (~90k expected, 4.1% jobless); Canada
-  jobs data also due 4 Dec.
-- Bitcoin falls to 2-year low (~$52,600, -11–15%) after NSA/AI crypto warning
-  (reported 4 Dec by AJP; US-hours fall = 4 Dec in Asia).
-- Nvidia CEO Jensen Huang grilled by US Senate 3 Dec over chip smuggling to China
-  (BBC dated 4 Dec).
-- Plus 24 more verified Dec 4-cycle stories (see main.ts STORIES): Germany IRIS-T
-  missiles, Russia summons UK/French envoys, Rubio "not serious", Paris
-  shadow-fleet conference (4 Dec), Gaza 500 troops in 60 days, Gaza floods, Israel
-  coalition ultimatum, Syria naval chief killed, Carney drops 2030 target, NYC
-  e-bike ban, US Supreme Court rifle-ban split, Trump/John Wayne airport, Bolivia
-  ex-army chief jailed, Woolworths fake discounts, Grace Tame/Murdoch nephew,
-  South Korea crypto-tax delay, China human-robot rules, China microdrama
-  crackdown, billionaires hit record high (BBC dated 4 Dec), record El Niño, Nepal flood deaths,
-  Senegal boat families mourn, Botswana elephant deaths.
+## Verified facts (web search, 2026-12-04; sources BBC, AP, Reuters, KCNA,
+## AFP, Guardian, NHS, UN, FIDE)
+- Kyiv: Oasis mall hit Thu 3 Dec ~09:00, 4 killed at the mall, 33 dead over
+  3 days; Day of Mourning Fri 4 Dec.
+- Hormuz: IRGC mine claim Thu 3 Dec/reported 4 Dec, unverified, 5th claim
+  in 2 days — framed as CLAIM.
+- Kim returned to Pyongyang at dawn 4 Dec (KCNA).
+- US Nov jobs due 4 Dec 13:30 UTC, ~92k, 4.1%.
+- Italy 24-hour general strike 4 Dec.
+- Woolworths Federal Court illusory-discounts ruling (4 Dec).
+- Europe weather study pub. 3 Dec/press 4 Dec: €112bn in 2026, €304bn by 2030.
+- England flu: NHS pub. 3 Dec, avg 3,834/day, record for time of year.
+- Sydney 40–41°C 4 Dec.
+- Bolton sentencing Fri 4 Dec 09:30 Greenbelt MD, prosecutors seek 5 years.
+- Sudan drone hit CARE guesthouse Nyala ~02:00 3 Dec, UN condemned 3 Dec.
+- González landed Caracas 21:16 3 Dec, AFP dateline Dec 4.
+- Chess: Gukesh 3–5 Sindarov after Game 8, Game 9 Fri 4 Dec 15:00 Geneva,
+  Sindarov White.
+- Monash IVF breach disclosed Fri 4 Dec; Falcon 9 CHORUS radar satellites
+  Fri 4 Dec 07:55 ET; Germany IRIS-T announced 3 Dec/reported 4 Dec;
+  Rubio "not serious" WSJ 3 Dec/reported 4 Dec; Gaza 500 troops in 60 days.
