@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <title>FRIDAY 4 DECEMBER 2026 — THE WORLD IN ONE DAY</title>
 <style>
-  /* ---------- v6 visual system (Paper & Ink, kept from v4/v5) ----------
+  /* ---------- v7 visual system (Paper & Ink, kept from v4/v5/v6) ----------
      cream paper, charcoal ink, crimson accent, navy masthead,
-     serif display + serif body. */
+     serif display + serif body. v7: vertical lead cards (formula layout,
+     Papua kept wide as the hero), timeline band restored, smalls scenes
+     38 -> 46px, map green land, red FRIDAY IN NUMBERS block. */
   :root {
     --paper: #faf9f7;
     --ink: #1a1a1a;
@@ -45,7 +47,12 @@
   .numbers .num:first-child { border-left: none; }
   .numbers .v { font-family: var(--display); font-weight: 900; font-size: 18px; line-height: 1; color: var(--num-red); }
   .numbers .l { font-family: var(--sans); font-size: 7.5px; font-weight: bold; letter-spacing: 0.8px; color: #4a463d; margin-top: 0; }
-  .numbers .title { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1.5px; color: var(--navy); align-self: center; padding-right: 8px; }
+  .numbers .title { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1.5px; color: #fff; background: var(--accent); align-self: stretch; display: flex; align-items: center; padding: 0 10px; }
+
+  /* ---------- timeline band (restored in v7, all times verified) ---------- */
+  .timeline { display: flex; align-items: center; background: #0f766e; color: #fff; margin-top: 3px; padding: 3px 10px; font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1px; }
+  .timeline .tlabel { color: #f6c440; letter-spacing: 2px; margin-right: 12px; }
+  .timeline .sep { color: #f6c440; margin: 0 10px; }
 
   /* ---------- shared card furniture ---------- */
   .num-badge { position: absolute; top: 0; left: 0; width: 22px; height: 22px; background: var(--accent); color: #fff; font-family: var(--sans); font-weight: bold; font-size: 12px; line-height: 22px; text-align: center; border-radius: var(--badge-radius); z-index: 2; }
@@ -53,35 +60,31 @@
   .tag { font-family: var(--sans); font-size: 9px; font-weight: bold; letter-spacing: 1.2px; color: var(--accent); }
   .badge { font-family: var(--sans); font-size: 8px; font-weight: bold; letter-spacing: 1px; color: #fff; padding: 2px 6px; border-radius: var(--badge-radius); }
   .badge.confirmed { background: #226e34; } .badge.claim { background: #b2221c; } .badge.official { background: #1e5aa0; } .badge.today { background: #8a6408; }
+  .ribbon { position: absolute; top: 0; right: 0; background: var(--accent); color: #fff; font-family: var(--sans); font-size: 8px; font-weight: bold; letter-spacing: 1px; padding: 2px 5px; z-index: 3; }
 
-  /* ---------- hero: #1 Papua, scene left / text right ---------- */
-  .hero { display: flex; gap: 12px; margin-top: 3px; border-top: var(--card-border); padding-top: 3px; position: relative; }
-  .hero-scene { width: 545px; height: 160px; display: block; flex: none; }
-  .hero-text { flex: 1; }
-  .hero h2 { font-family: var(--display); font-weight: bold; font-size: 36px; line-height: 1.05; margin-top: 4px; color: var(--navy); }
-  .hero p.stand { font-family: var(--body); font-size: 12px; line-height: 1.35; margin-top: 5px; color: #26241f; }
-  .hero p.why { font-family: var(--body); font-size: 11px; line-height: 1.3; margin-top: 3px; color: #4a463d; }
-  .hero p.why b { color: var(--accent); }
-  .hero p.src { font-family: var(--sans); font-size: 8px; letter-spacing: 1px; color: var(--muted); margin-top: 2px; }
-
-  /* ---------- tier-2: #2 Kyiv, #3 Hormuz, scene left / text right ---------- */
-  .tier2row { display: flex; gap: 10px; margin-top: 3px; }
-  .tier2 { width: 491px; display: flex; gap: 8px; border-top: var(--card-border); padding-top: 3px; position: relative; }
-  .tier2 .scene { width: 190px; height: 98px; display: block; flex: none; }
-  .tier2 .ttext { flex: 1; }
-  .tier2 .num-badge { width: 18px; height: 18px; font-size: 10px; line-height: 18px; }
-  .tier2 h2 { font-family: var(--display); font-weight: bold; font-size: 14.5px; line-height: 1.12; margin-top: 3px; color: var(--navy); }
-  .tier2 p.body { font-family: var(--body); font-size: 9px; line-height: 1.25; margin-top: 3px; color: #26241f; }
-  .tier2 p.why { font-family: var(--body); font-size: 8.5px; line-height: 1.25; margin-top: 3px; color: #4a463d; }
-  .tier2 p.why b { color: var(--accent); }
-  .tier2 p.src { font-family: var(--sans); font-size: 7.5px; letter-spacing: 0.8px; color: var(--muted); margin-top: 1px; }
+  /* ---------- v7 leads: #1 Papua (wide) + #2 Kyiv + #3 Hormuz ----------
+     vertical picture-over-headline cards, the winning formula's layout,
+     with the Papua hero emphasis kept inside it (392px wide, 22px
+     headline, biggest scene). */
+  .leadrow { display: flex; gap: 10px; margin-top: 3px; }
+  .lead { width: 290px; border-top: var(--card-border); padding-top: 3px; position: relative; }
+  .lead.wide { width: 392px; }
+  .lead .scene { width: 100%; height: 104px; display: block; }
+  .lead .ribbon { top: 3px; }
+  .lead h2 { font-family: var(--display); font-weight: bold; font-size: 16px; line-height: 1.12; margin-top: 3px; color: var(--navy); }
+  .lead.wide h2 { font-size: 22px; line-height: 1.08; }
+  .lead p.body { font-family: var(--body); font-size: 9px; line-height: 1.25; margin-top: 3px; color: #26241f; }
+  .lead.wide p.body { font-size: 10px; }
+  .lead p.why { font-family: var(--body); font-size: 8.5px; line-height: 1.25; margin-top: 3px; color: #4a463d; }
+  .lead.wide p.why { font-size: 9.5px; }
+  .lead p.why b { color: var(--accent); }
+  .lead p.src { font-family: var(--sans); font-size: 7.5px; letter-spacing: 0.8px; color: var(--muted); margin-top: 1px; }
 
   /* ---------- tier-3 smalls: #4-#15, 3 rows x 4 ---------- */
   .smalls { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
   .small { width: 243px; border-top: 1px solid var(--ink); padding-top: 2px; position: relative; }
-  .small .scene { width: 243px; height: 38px; display: block; }
+  .small .scene { width: 243px; height: 46px; display: block; }
   .small .num-badge { width: 18px; height: 18px; font-size: 10px; line-height: 18px; }
-  .ribbon { position: absolute; top: 0; right: 0; background: var(--accent); color: #fff; font-family: var(--sans); font-size: 8px; font-weight: bold; letter-spacing: 1px; padding: 2px 5px; z-index: 3; }
   .small h3 { font-family: var(--display); font-weight: bold; font-size: 11px; line-height: 1.05; margin-top: 2px; color: var(--navy); }
   .small p.body { font-family: var(--body); font-size: 9px; line-height: 1.2; margin-top: 1px; color: #26241f; }
   .small p.src { font-family: var(--sans); font-size: 7.5px; letter-spacing: 0.8px; color: var(--muted); margin-top: 0; }
@@ -89,7 +92,7 @@
   /* ---------- map band: full width ---------- */
   .mapband { margin-top: 3px; }
   .mapband h4, .briefs h4 { font-family: var(--sans); font-size: 10px; font-weight: bold; letter-spacing: 2px; color: var(--navy); border-bottom: 1px solid var(--navy); padding-bottom: 1px; margin-bottom: 1px; }
-  .map { width: 992px; height: 60px; display: block; background: #c4d6e2; }
+  .map { width: 992px; height: 60px; display: block; background: #d7e5ee; }
   .mapkey { font-family: var(--sans); font-size: 7.8px; line-height: 1.3; color: #4a463d; margin-top: 2px; }
   .mapkey b { color: var(--accent); }
 
@@ -133,53 +136,53 @@
   <div class="num"><div class="v">40&deg;C</div><div class="l">SYDNEY HEAT PEAK</div></div>
 </div>
 
-<!-- ============ HERO: #1 PAPUA ============ -->
-<div class="hero">
-  <div class="num-badge">1</div>
-  <svg class="hero-scene" viewBox="0 0 545 160" preserveAspectRatio="xMidYMid slice">
-    <rect width="545" height="160" fill="#bcd8e8"/>
-    <circle cx="482" cy="22" r="12" fill="#f6c440"/>
-    <polygon points="0,160 110,44 230,160" fill="#2f6b3a"/>
-    <polygon points="170,160 320,28 470,160" fill="#3f7d4a"/>
-    <polygon points="380,160 465,68 545,160" fill="#57a05e"/>
-    <rect y="136" width="545" height="24" fill="#3a5f3a"/>
-    <rect x="50" y="118" width="54" height="19" fill="#e8e0cc"/>
-    <polygon points="46,120 77,107 108,120" fill="#b2221c"/>
-    <rect x="58" y="125" width="6" height="6" fill="#33465f"/><rect x="72" y="125" width="6" height="6" fill="#33465f"/>
-    <rect x="130" y="117" width="48" height="21" fill="#e8e0cc"/>
-    <polygon points="126,118 154,106 182,118" fill="#8a1f1a"/>
-    <rect x="138" y="123" width="6" height="6" fill="#33465f"/><rect x="152" y="123" width="6" height="6" fill="#33465f"/>
-    <rect x="300" y="114" width="56" height="24" fill="#e8e0cc"/>
-    <polygon points="296,115 328,101 356,115" fill="#b2221c"/>
-    <rect x="308" y="120" width="6" height="6" fill="#33465f"/><rect x="324" y="120" width="6" height="6" fill="#33465f"/>
-    <rect x="400" y="118" width="50" height="19" fill="#e8e0cc"/>
-    <polygon points="396,120 425,107 450,120" fill="#8a1f1a"/>
-    <rect x="408" y="125" width="6" height="6" fill="#33465f"/><rect x="422" y="125" width="6" height="6" fill="#33465f"/>
-    <circle cx="80" cy="94" r="6" fill="#787670"/><circle cx="86" cy="83" r="7" fill="#8a8880"/><circle cx="90" cy="70" r="5" fill="#787670"/>
-    <circle cx="330" cy="90" r="6" fill="#787670"/><circle cx="336" cy="78" r="7" fill="#8a8880"/><circle cx="340" cy="67" r="5" fill="#787670"/>
-    <g class="figures" fill="#1a1a1a" transform="translate(224,160) scale(1.4) translate(-224,-200)">
-      <circle cx="196" cy="180" r="3.5"/><rect x="193" y="184" width="6" height="10"/><line x1="194" y1="194" x2="191" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="198" y1="194" x2="201" y2="200" stroke="#1a1a1a" stroke-width="2"/>
-      <circle cx="214" cy="180" r="3.5"/><rect x="211" y="184" width="6" height="10"/><line x1="212" y1="194" x2="209" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="216" y1="194" x2="219" y2="200" stroke="#1a1a1a" stroke-width="2"/>
-      <circle cx="232" cy="180" r="3.5"/><rect x="229" y="184" width="6" height="10"/><line x1="230" y1="194" x2="227" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="234" y1="194" x2="237" y2="200" stroke="#1a1a1a" stroke-width="2"/>
-      <circle cx="250" cy="180" r="3.5"/><rect x="247" y="184" width="6" height="10"/><rect x="246" y="174" width="8" height="4"/><line x1="248" y1="194" x2="245" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="252" y1="194" x2="255" y2="200" stroke="#1a1a1a" stroke-width="2"/>
-    </g>
-    <rect x="152" y="10" width="240" height="24" rx="3" fill="#14213d"/>
-    <text x="272" y="27" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="14" fill="#ffffff" text-anchor="middle">62 DEAD &middot; 11,111 DISPLACED</text>
-  </svg>
-  <div class="hero-text">
+<!-- ============ TIMELINE ============ -->
+<div class="timeline"><span class="tlabel">TIMELINE UTC</span><span>03:00 Sydney 40&deg;C</span><span class="sep">&diams;</span><span>12:55 Falcon 9 CHORUS</span><span class="sep">&diams;</span><span>13:30 US payrolls</span><span class="sep">&diams;</span><span>14:00 Chess Game 9</span><span class="sep">&diams;</span><span>14:30 Bolton sentenced</span></div>
+
+<!-- ============ LEADS: #1 PAPUA (WIDE) + #2 KYIV + #3 HORMUZ ============ -->
+<div class="leadrow">
+
+  <div class="lead wide">
+    <div class="num-badge">1</div>
+    <svg class="scene" viewBox="0 0 545 160" preserveAspectRatio="xMidYMid slice">
+      <rect width="545" height="160" fill="#bcd8e8"/>
+      <circle cx="482" cy="22" r="12" fill="#f6c440"/>
+      <polygon points="0,160 110,44 230,160" fill="#2f6b3a"/>
+      <polygon points="170,160 320,28 470,160" fill="#3f7d4a"/>
+      <polygon points="380,160 465,68 545,160" fill="#57a05e"/>
+      <rect y="136" width="545" height="24" fill="#3a5f3a"/>
+      <rect x="50" y="118" width="54" height="19" fill="#e8e0cc"/>
+      <polygon points="46,120 77,107 108,120" fill="#b2221c"/>
+      <rect x="58" y="125" width="6" height="6" fill="#33465f"/><rect x="72" y="125" width="6" height="6" fill="#33465f"/>
+      <rect x="130" y="117" width="48" height="21" fill="#e8e0cc"/>
+      <polygon points="126,118 154,106 182,118" fill="#8a1f1a"/>
+      <rect x="138" y="123" width="6" height="6" fill="#33465f"/><rect x="152" y="123" width="6" height="6" fill="#33465f"/>
+      <rect x="300" y="114" width="56" height="24" fill="#e8e0cc"/>
+      <polygon points="296,115 328,101 356,115" fill="#b2221c"/>
+      <rect x="308" y="120" width="6" height="6" fill="#33465f"/><rect x="324" y="120" width="6" height="6" fill="#33465f"/>
+      <rect x="400" y="118" width="50" height="19" fill="#e8e0cc"/>
+      <polygon points="396,120 425,107 450,120" fill="#8a1f1a"/>
+      <rect x="408" y="125" width="6" height="6" fill="#33465f"/><rect x="422" y="125" width="6" height="6" fill="#33465f"/>
+      <circle cx="80" cy="94" r="6" fill="#787670"/><circle cx="86" cy="83" r="7" fill="#8a8880"/><circle cx="90" cy="70" r="5" fill="#787670"/>
+      <circle cx="330" cy="90" r="6" fill="#787670"/><circle cx="336" cy="78" r="7" fill="#8a8880"/><circle cx="340" cy="67" r="5" fill="#787670"/>
+      <g class="figures" fill="#1a1a1a" transform="translate(224,160) scale(1.4) translate(-224,-200)">
+        <circle cx="196" cy="180" r="3.5"/><rect x="193" y="184" width="6" height="10"/><line x1="194" y1="194" x2="191" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="198" y1="194" x2="201" y2="200" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="214" cy="180" r="3.5"/><rect x="211" y="184" width="6" height="10"/><line x1="212" y1="194" x2="209" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="216" y1="194" x2="219" y2="200" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="232" cy="180" r="3.5"/><rect x="229" y="184" width="6" height="10"/><line x1="230" y1="194" x2="227" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="234" y1="194" x2="237" y2="200" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="250" cy="180" r="3.5"/><rect x="247" y="184" width="6" height="10"/><rect x="246" y="174" width="8" height="4"/><line x1="248" y1="194" x2="245" y2="200" stroke="#1a1a1a" stroke-width="2"/><line x1="252" y1="194" x2="255" y2="200" stroke="#1a1a1a" stroke-width="2"/>
+      </g>
+      <rect x="152" y="10" width="240" height="24" rx="3" fill="#14213d"/>
+      <text x="272" y="27" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="14" fill="#ffffff" text-anchor="middle">62 DEAD &middot; 11,111 DISPLACED</text>
+    </svg>
     <div class="tagrow"><span class="tag">INDONESIA &middot; PAPUA</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h2>Papua toll reaches 62 dead, police say</h2>
-    <p class="stand">Police confirmed Friday at least 62 killed, 69 injured and 11,111 displaced in unrest that began Tuesday.</p>
+    <h2>Papua toll reaches 62 dead</h2>
+    <p class="body">Police confirmed Friday at least 62 killed, 69 injured and 11,111 displaced in unrest that began Tuesday.</p>
     <p class="why"><b>WHY IT MATTERS</b> &mdash; The deadliest civil violence in years.</p>
     <p class="src">REUTERS &middot; XINHUA &middot; GUARDIAN</p>
   </div>
-</div>
 
-<!-- ============ TIER-2: #2 KYIV, #3 HORMUZ ============ -->
-<div class="tier2row">
-
-  <div class="tier2">
-    <div class="num-badge">2</div>
+  <div class="lead">
+    <div class="num-badge">2</div><span class="ribbon">DAY OF MOURNING</span>
     <svg class="scene" viewBox="0 0 190 112" preserveAspectRatio="none">
       <rect width="190" height="112" fill="#2e3d55"/>
       <rect x="8" y="50" width="20" height="62" fill="#232833"/><rect x="13" y="56" width="4" height="5" fill="#f6c440"/><rect x="21" y="66" width="4" height="5" fill="#f6c440"/><rect x="13" y="76" width="4" height="5" fill="#f6c440"/><rect x="21" y="86" width="4" height="5" fill="#f6c440"/>
@@ -197,17 +200,15 @@
       <g fill="#f7f3ea"><rect x="10" y="100" width="3" height="10"/><rect x="24" y="100" width="3" height="10"/><rect x="38" y="100" width="3" height="10"/><rect x="52" y="100" width="3" height="10"/><rect x="66" y="100" width="3" height="10"/><rect x="80" y="100" width="3" height="10"/><rect x="94" y="100" width="3" height="10"/><rect x="108" y="100" width="3" height="10"/><rect x="122" y="100" width="3" height="10"/><rect x="136" y="100" width="3" height="10"/><rect x="150" y="100" width="3" height="10"/><rect x="164" y="100" width="3" height="10"/><rect x="178" y="100" width="3" height="10"/></g>
       <g fill="#f6c440"><circle cx="11.5" cy="97" r="2"/><circle cx="25.5" cy="97" r="2"/><circle cx="39.5" cy="97" r="2"/><circle cx="53.5" cy="97" r="2"/><circle cx="67.5" cy="97" r="2"/><circle cx="81.5" cy="97" r="2"/><circle cx="95.5" cy="97" r="2"/><circle cx="109.5" cy="97" r="2"/><circle cx="123.5" cy="97" r="2"/><circle cx="137.5" cy="97" r="2"/><circle cx="151.5" cy="97" r="2"/><circle cx="165.5" cy="97" r="2"/><circle cx="179.5" cy="97" r="2"/></g>
     </svg>
-    <div class="ttext">
-      <div class="tagrow"><span class="tag">UKRAINE &middot; WAR</span><span class="badge confirmed">CONFIRMED</span></div>
-      <h2>Kyiv mourns 13 killed in two days of strikes</h2>
-      <p class="body">The capital mourns Friday for 13 killed in strikes on homes and the Obolon mall.</p>
-      <p class="why"><b>WHY IT MATTERS</b> &mdash; Air defences run short as winter sets in.</p>
-      <p class="src">BBC &middot; AL JAZEERA &middot; GUARDIAN</p>
-    </div>
+    <div class="tagrow"><span class="tag">UKRAINE &middot; WAR</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h2>Kyiv mourns 13 killed Friday</h2>
+    <p class="body">The capital mourns Friday for 13 killed in strikes on homes and the Obolon mall.</p>
+    <p class="why"><b>WHY IT MATTERS</b> &mdash; Air defences run short as winter sets in.</p>
+    <p class="src">BBC &middot; AL JAZEERA &middot; GUARDIAN</p>
   </div>
 
-  <div class="tier2">
-    <div class="num-badge">3</div>
+  <div class="lead">
+    <div class="num-badge">3</div><span class="ribbon">UNVERIFIED</span>
     <svg class="scene" viewBox="0 0 190 112" preserveAspectRatio="none">
       <rect width="190" height="112" fill="#d9e6ee"/>
       <circle cx="28" cy="16" r="10" fill="#f6c440"/>
@@ -225,13 +226,11 @@
       <path d="M10,76 q12,-5 24,0 q12,5 24,0 q12,-5 24,0" stroke="#bcd8e8" stroke-width="2" fill="none"/>
       <path d="M120,96 q12,-5 24,0 q12,5 24,0" stroke="#bcd8e8" stroke-width="2" fill="none"/>
     </svg>
-    <div class="ttext">
-      <div class="tagrow"><span class="tag">IRAN &middot; STRAIT OF HORMUZ</span><span class="badge claim">CLAIM</span></div>
-      <h2>Tehran claims more tankers hit sea mines in Hormuz</h2>
-      <p class="body">Iran&rsquo;s Guard said Friday a tanker caught fire on a naval mine, leaving covertly.</p>
-      <p class="why"><b>WHY IT MATTERS</b> &mdash; A fifth of seaborne oil passes here.</p>
-      <p class="src">AL JAZEERA &middot; REUTERS</p>
-    </div>
+    <div class="tagrow"><span class="tag">IRAN &middot; STRAIT OF HORMUZ</span><span class="badge claim">CLAIM</span></div>
+    <h2>Tehran claims more tankers hit sea mines in Hormuz</h2>
+    <p class="body">Iran&rsquo;s Guard said Friday a tanker caught fire on a naval mine, leaving covertly.</p>
+    <p class="why"><b>WHY IT MATTERS</b> &mdash; A fifth of seaborne oil passes here.</p>
+    <p class="src">AL JAZEERA &middot; REUTERS</p>
   </div>
 
 </div>
@@ -294,23 +293,27 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">7</div><span class="ribbon">EUR 112bn</span>
+    <div class="num-badge">7</div><span class="ribbon">23 DEAD</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="58" fill="#e9f2e4"/>
-      <rect x="70" y="30" width="50" height="24" fill="#5d7f95"/>
-      <text x="95" y="26" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="9" fill="#1e3a24" text-anchor="middle">EUR 112bn</text>
-      <rect x="190" y="12" width="50" height="42" fill="#1e5aa0"/>
-      <text x="215" y="9" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="9" fill="#1e3a24" text-anchor="middle">EUR 304bn</text>
-      <line x1="20" y1="54" x2="300" y2="54" stroke="#4a463d" stroke-width="2"/>
-      <circle cx="272" cy="34" r="9" fill="#5d7f95"/><circle cx="284" cy="28" r="11" fill="#7a9ab0"/><circle cx="296" cy="34" r="9" fill="#5d7f95"/>
-      <g stroke="#1e5aa0" stroke-width="2"><line x1="272" y1="46" x2="270" y2="52"/><line x1="282" y1="46" x2="280" y2="52"/><line x1="292" y1="46" x2="290" y2="52"/></g>
-      <text x="95" y="56" font-family="Liberation Sans, sans-serif" font-size="7" fill="#4a463d" text-anchor="middle">2026</text>
-      <text x="215" y="56" font-family="Liberation Sans, sans-serif" font-size="7" fill="#4a463d" text-anchor="middle">BY 2030</text>
+      <rect width="320" height="58" fill="#16283f"/>
+      <circle cx="288" cy="11" r="8" fill="#f6c440"/>
+      <circle cx="288" cy="11" r="12" fill="#f6c440" opacity="0.25"/>
+      <rect y="30" width="320" height="28" fill="#1f3f5f"/>
+      <path d="M0,36 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0" stroke="#7fa8c9" stroke-width="1.5" fill="none"/>
+      <path d="M0,48 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0 q20,-4 40,0 q20,4 40,0" stroke="#5d84a8" stroke-width="1.5" fill="none"/>
+      <polygon points="118,30 202,30 192,44 128,44" fill="#3a2c22"/>
+      <rect x="150" y="16" width="4" height="16" fill="#3a2c22"/>
+      <polygon points="154,16 178,22 154,26" fill="#f7f3ea"/>
+      <circle cx="140" cy="26" r="4" fill="#f7f3ea"/><circle cx="162" cy="26" r="4" fill="#f7f3ea"/><circle cx="182" cy="26" r="4" fill="#f7f3ea"/>
+      <circle cx="252" cy="40" r="10" fill="none" stroke="#e87a20" stroke-width="4"/>
+      <circle cx="252" cy="40" r="4" fill="#e87a20"/>
+      <rect x="30" y="34" width="34" height="8" rx="3" fill="#e87a20"/>
+      <circle cx="34" cy="38" r="2" fill="#f6c440"/><circle cx="44" cy="38" r="2" fill="#f6c440"/><circle cx="54" cy="38" r="2" fill="#f6c440"/>
     </svg>
-    <div class="tagrow"><span class="tag">EUROPE &middot; CLIMATE</span><span class="badge official">OFFICIAL</span></div>
-    <h3>Extreme weather to cost Europe EUR 112bn</h3>
-    <p class="body">ECB-linked study says heat and floods cut output.</p>
-    <p class="src">GUARDIAN &middot; ST</p>
+    <div class="tagrow"><span class="tag">TUNISIA &middot; MIGRATION</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>Migrant boat sinks off Tunisia: 23 dead</h3>
+    <p class="body">Four children among the dead; 14 rescued off Mahdia.</p>
+    <p class="src">REUTERS &middot; AFP</p>
   </div>
 
   <div class="small">
@@ -351,26 +354,7 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">10</div><span class="ribbon">AID SITE HIT</span>
-    <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="58" fill="#e8dcc8"/>
-      <circle cx="280" cy="12" r="9" fill="#f6c440"/>
-      <rect x="30" y="22" width="110" height="30" fill="#f7f3ea" stroke="#8a7a5a" stroke-width="1"/>
-      <polygon points="26,24 85,10 144,24" fill="#b2221c"/>
-      <rect x="64" y="30" width="6" height="14" fill="#b2221c"/><rect x="59" y="33" width="16" height="6" fill="#b2221c"/>
-      <rect x="100" y="32" width="12" height="12" fill="#7a9ab0"/><rect x="120" y="32" width="12" height="12" fill="#7a9ab0"/>
-      <rect x="220" y="18" width="30" height="6" fill="#4a463d"/><rect x="232" y="12" width="6" height="6" fill="#4a463d"/><circle cx="235" cy="30" r="3" fill="#4a463d"/>
-      <rect y="52" width="320" height="6" fill="#c9b896"/>
-      <circle cx="292" cy="46" r="5" fill="#d8c9a0"/><circle cx="300" cy="40" r="6" fill="#d8c9a0"/>
-    </svg>
-    <div class="tagrow"><span class="tag">SUDAN &middot; AFRICA / UN</span><span class="badge confirmed">CONFIRMED</span></div>
-    <h3>UN condemns Darfur strike on aid site</h3>
-    <p class="body">Guterres demands accountability for the strike.</p>
-    <p class="src">UN &middot; AL JAZEERA</p>
-  </div>
-
-  <div class="small">
-    <div class="num-badge">11</div><span class="ribbon">5 DEAD</span>
+    <div class="num-badge">10</div><span class="ribbon">5 DEAD</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="58" fill="#3a4a63"/>
       <rect x="20" y="30" width="70" height="22" fill="#232833"/><rect x="30" y="36" width="8" height="8" fill="#f6c440"/><rect x="48" y="36" width="8" height="8" fill="#f6c440"/><rect x="66" y="36" width="8" height="8" fill="#f6c440"/>
@@ -389,7 +373,7 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">12</div><span class="ribbon">+50bp</span>
+    <div class="num-badge">11</div><span class="ribbon">+50bp</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="58" fill="#14213d"/>
       <text x="86" y="40" font-family="Liberation Serif, serif" font-weight="bold" font-size="26" fill="#ffffff" text-anchor="middle">6.00%</text>
@@ -409,7 +393,7 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">13</div><span class="ribbon">30 &rarr; 23 YRS</span>
+    <div class="num-badge">12</div><span class="ribbon">30 &rarr; 23 YRS</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="58" fill="#e8e0d0"/>
       <polygon points="40,22 160,6 280,22" fill="#5d5342"/>
@@ -430,7 +414,7 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">14</div><span class="ribbon">NEW CHAIR</span>
+    <div class="num-badge">13</div><span class="ribbon">NEW CHAIR</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
       <rect width="320" height="58" fill="#d9e6ee"/>
       <line x1="66" y1="8" x2="66" y2="54" stroke="#4a463d" stroke-width="2"/>
@@ -453,7 +437,7 @@
   </div>
 
   <div class="small">
-    <div class="num-badge">15</div><span class="ribbon">5&frac12;&ndash;3&frac12;</span>
+    <div class="num-badge">14</div><span class="ribbon">5&frac12;&ndash;3&frac12;</span>
     <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
       <defs>
         <pattern id="cb" width="14" height="12" patternUnits="userSpaceOnUse">
@@ -495,14 +479,38 @@
     <p class="src">FIDE &middot; CHESS.COM</p>
   </div>
 
+  <div class="small">
+    <div class="num-badge">15</div><span class="ribbon">TESTIFIES</span>
+    <svg class="scene" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="58" fill="#e8e0d0"/>
+      <rect x="0" y="36" width="320" height="22" fill="#5d5342"/>
+      <rect x="0" y="32" width="320" height="4" fill="#8a7a5a"/>
+      <line x1="36" y1="6" x2="36" y2="34" stroke="#4a463d" stroke-width="2"/>
+      <polygon points="38,8 78,14 78,26 38,32" fill="#f7f3ea"/>
+      <polygon points="38,8 58,20 38,32" fill="#1e5aa0"/>
+      <polygon points="38,32 58,20 78,26 78,32" fill="#b2221c"/>
+      <circle cx="50" cy="20" r="4" fill="#f6c440"/>
+      <rect x="120" y="14" width="80" height="18" fill="#f7f3ea" stroke="#8a7a5a" stroke-width="1"/>
+      <rect x="128" y="19" width="64" height="2" fill="#b8ac96"/><rect x="128" y="24" width="48" height="2" fill="#b8ac96"/>
+      <g transform="rotate(28 240 24)"><rect x="234" y="20" width="12" height="7" rx="2" fill="#6b4a2f"/><rect x="246" y="22" width="22" height="3" fill="#8a6a42"/></g>
+      <circle cx="292" cy="22" r="6" fill="#f6c440"/>
+      <rect x="100" y="40" width="120" height="12" fill="#f7f3ea" stroke="#b8ac96" stroke-width="1"/>
+      <rect x="108" y="44" width="104" height="2" fill="#b8ac96"/><rect x="108" y="48" width="80" height="2" fill="#b8ac96"/>
+    </svg>
+    <div class="tagrow"><span class="tag">PHILIPPINES &middot; POLITICS</span><span class="badge confirmed">CONFIRMED</span></div>
+    <h3>Sara Duterte takes the stand</h3>
+    <p class="body">VP testifies Friday in her own impeachment trial.</p>
+    <p class="src">PHILSTAR &middot; NIKKEI</p>
+  </div>
+
 </div>
 
 <!-- ============ MAP BAND: FULL WIDTH ============ -->
 <div class="mapband">
   <h4>WHERE IT HAPPENED &middot; PINS MATCH STORIES 1&ndash;15</h4>
   <svg class="map" viewBox="0 0 992 64" preserveAspectRatio="xMidYMid slice">
-    <rect width="992" height="64" fill="#c4d6e2"/>
-    <g fill="#e8e4d8" stroke="#8a8a7a" stroke-width="0.6">
+    <rect width="992" height="64" fill="#d7e5ee"/>
+    <g fill="#aec49a" stroke="#7a8a6a" stroke-width="0.6">
       <polygon points="30,18 120,8 210,12 240,26 200,40 150,44 90,40 40,32"/>
       <polygon points="270,6 290,4 295,12 275,14"/>
       <polygon points="230,42 260,40 285,48 275,60 250,62 235,52"/>
@@ -522,18 +530,18 @@
       <g><circle cx="800" cy="18" r="6" fill="#b2221c"/><text x="800" y="20.8">4</text></g>
       <g><circle cx="150" cy="26" r="6" fill="#b2221c"/><text x="150" y="28.8">5</text></g>
       <g><circle cx="498" cy="28" r="6" fill="#b2221c"/><text x="498" y="30.8">6</text></g>
-      <g><circle cx="478" cy="20" r="6" fill="#b2221c"/><text x="478" y="22.8">7</text></g>
-      <g><circle cx="568" cy="14" r="6" fill="#b2221c"/><text x="568" y="16.8">8</text></g>
+      <g><circle cx="512" cy="40" r="6" fill="#b2221c"/><text x="512" y="42.8">7</text></g>
+      <g><circle cx="170" cy="22" r="6" fill="#b2221c"/><text x="170" y="24.8">8</text></g>
       <g><circle cx="872" cy="54" r="6" fill="#b2221c"/><text x="872" y="56.8">9</text></g>
-      <g><circle cx="510" cy="44" r="6" fill="#b2221c"/><text x="510" y="46.8">10</text></g>
-      <g><circle cx="170" cy="22" r="6" fill="#b2221c"/><text x="170" y="24.8">11</text></g>
-      <g><circle cx="628" cy="42" r="6" fill="#b2221c"/><text x="628" y="44.8">12</text></g>
-      <g><circle cx="812" cy="28" r="6" fill="#b2221c"/><text x="812" y="30.8">13</text></g>
-      <g><circle cx="272" cy="52" r="6" fill="#b2221c"/><text x="272" y="54.8">14</text></g>
-      <g><circle cx="492" cy="12" r="6" fill="#b2221c"/><text x="492" y="14.8">15</text></g>
+      <g><circle cx="568" cy="14" r="6" fill="#b2221c"/><text x="568" y="16.8">10</text></g>
+      <g><circle cx="628" cy="42" r="6" fill="#b2221c"/><text x="628" y="44.8">11</text></g>
+      <g><circle cx="812" cy="28" r="6" fill="#b2221c"/><text x="812" y="30.8">12</text></g>
+      <g><circle cx="272" cy="52" r="6" fill="#b2221c"/><text x="272" y="54.8">13</text></g>
+      <g><circle cx="492" cy="12" r="6" fill="#b2221c"/><text x="492" y="14.8">14</text></g>
+      <g><circle cx="828" cy="40" r="6" fill="#b2221c"/><text x="828" y="42.8">15</text></g>
     </g>
   </svg>
-  <p class="mapkey"><b>1</b> Papua &middot; <b>2</b> Kyiv &middot; <b>3</b> Hormuz &middot; <b>4</b> Pyongyang &middot; <b>5</b> Washington &middot; <b>6</b> Rome &middot; <b>7</b> Paris &middot; <b>8</b> Sarov &middot; <b>9</b> Sydney &middot; <b>10</b> Nyala &middot; <b>11</b> New York &middot; <b>12</b> Mumbai &middot; <b>13</b> Seoul &middot; <b>14</b> Montevideo &middot; <b>15</b> Geneva</p>
+  <p class="mapkey"><b>1</b> Papua &middot; <b>2</b> Kyiv &middot; <b>3</b> Hormuz &middot; <b>4</b> Pyongyang &middot; <b>5</b> Washington &middot; <b>6</b> Rome &middot; <b>7</b> Tunis &middot; <b>8</b> New York &middot; <b>9</b> Sydney &middot; <b>10</b> Sarov &middot; <b>11</b> Mumbai &middot; <b>12</b> Seoul &middot; <b>13</b> Montevideo &middot; <b>14</b> Geneva &middot; <b>15</b> Manila</p>
 </div>
 
 <!-- ============ BRIEFS 16-39 ============ -->
@@ -557,7 +565,7 @@
       <p class="brief"><span class="n">27</span> &middot; <b>TSMC</b> breaks ground on $265bn Phoenix plant. <span class="s">AP</span></p>
     </div>
     <div class="briefcol">
-      <p class="brief"><span class="n">28</span> &middot; <b>Duterte</b> on day 49 of her trial: VP testifies Friday. <span class="s">PHILSTAR</span></p>
+      <p class="brief"><span class="n">28</span> &middot; <b>Europe weather:</b> heat and floods to cost EUR 112bn in 2026, EUR 304bn by 2030. <span class="s">GUARDIAN</span></p>
       <p class="brief"><span class="n">29</span> &middot; <b>F1:</b> Verstappen 1:26.381 fastest in Abu Dhabi practice. <span class="s">FORMULA 1</span></p>
       <p class="brief"><span class="n">30</span> &middot; <b>Canada</b> adds 23,900 jobs, jobless rate 6.4%. <span class="s">STATS CAN</span></p>
       <p class="brief"><span class="n">31</span> &middot; <b>Gaza</b> floods: 20,000 tents swamped as storm goes on. <span class="s">UN</span></p>
@@ -566,7 +574,7 @@
     </div>
     <div class="briefcol">
       <p class="brief"><span class="n">34</span> &middot; <b>Woolworths:</b> court rules discounts illusory; 14M-record breach. <span class="s">REUTERS</span></p>
-      <p class="brief"><span class="n">35</span> &middot; <b>Tunisia</b> boat sinks off Mahdia, 23 migrants dead, 4 children. <span class="s">REUTERS</span></p>
+      <p class="brief"><span class="n">35</span> &middot; <b>Sudan:</b> UN condemns drone strike on Darfur aid house in Nyala. <span class="s">UN</span></p>
       <p class="brief"><span class="n">36</span> &middot; <b>England flu</b> patients average 3,834 a day, double last year. <span class="s">GUARDIAN</span></p>
       <p class="brief"><span class="n">37</span> &middot; <b>Gonz&aacute;lez</b> returns to Caracas after two years in exile. <span class="s">AP</span></p>
       <p class="brief"><span class="n">38</span> &middot; <b>Coalition</b> says it downed Houthi cruise missile aimed at Riyadh. <span class="s">SPA</span></p>

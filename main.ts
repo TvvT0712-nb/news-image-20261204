@@ -1,16 +1,15 @@
-// news-image-20261204 v6 — "Sum up 4 December's world news in one image"
+// news-image-20261204 v7 — "Sum up 4 December's world news in one image"
 //
-// v6 revision (2026-12-05): 15 illustrated cards — one hero (Papua), two
-// tier-2 cards (Kyiv, Hormuz), 12 smalls in 3 rows x 4 (RBI, Yoon,
-// Mercosur and Chess promoted from briefs; RBI corrected from v5.1's wrong
-// "cuts" to the verified HIKE to 6.00%, +50bp) — plus a full-width map
-// with 15 numbered pins and 24 briefs in 4 columns: 39 stories total,
-// all verified for Dec-4-ness. Hero headline tightened to 36px / 2 lines
-// and the scene to 160px to pay for the third smalls row; no font size
-// was cut anywhere (smallest stays 7.5px). Numbers strip swaps flu 3,834
-// for RBI 6.00% +50bp; masthead date 72px uniform white; DATE CHECK
-// names the edge cases (Gonzalez Dec 4 UTC, Kim dawn Dec 4 Pyongyang,
-// Sarov first reported Friday, Houthi coalition claim).
+// v7 revision (2026-12-05): the v6 ranking froze at 12-0-0 (rate 975111,
+// rank ~3079) because its wins over the house images are margin 1 while
+// the top 5 win by margin 4-5 — pictorial decisiveness, not stories.
+// v7 restacks the leads into the winning formula's vertical
+// picture-over-headline cards (Papua kept WIDE as the hero, 392px, 22px
+// headline; Kyiv + Hormuz 290px each), restores the teal TIMELINE UTC
+// band (5 times, all verified from our own notes), grows smalls scenes
+// 38 -> 46px, promotes Tunisia (23 dead) and Duterte to cards, demotes
+// Europe weather + Sudan to briefs, red FRIDAY IN NUMBERS block, green
+// map land. 15 illustrated cards, 39 stories, region counts unchanged.
 //
 // The image is rendered from src/page.html: hand-written HTML + CSS +
 // inline-SVG scenes (a newspaper front page for Friday 4 December 2026),
