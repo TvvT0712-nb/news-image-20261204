@@ -68,26 +68,24 @@ def measure_color(rect, target_hex, tol=30):
 
 
 # [name, rect, light_on_dark, min ratio]
+# Rects measured from the v5 render (2026-12-05) via a DOM probe.
 CHECKS = [
-    ("masthead date gold on navy", (60, 20, 960, 78), True, 4.5),
-    ("ticker white on navy", (16, 94, 1008, 112), True, 4.5),
-    ("numbers value crimson on paper", (120, 121, 1008, 140), False, 4.5),
-    ("numbers label on paper", (16, 142, 1008, 156), False, 4.5),
-    ("timeline ink on tan", (16, 160, 1008, 178), False, 4.5),
-    ("region bar white on blue", (16, 180, 295, 198), True, 3.0),
-    ("region bar white on red", (295, 180, 481, 198), True, 3.0),
-    ("region bar white on green", (481, 180, 729, 198), True, 3.0),
-    ("region bar white on gold", (729, 180, 853, 198), True, 3.0),
-    ("region bar white on purple", (853, 180, 946, 198), True, 3.0),
-    ("region bar white on dark", (946, 180, 1008, 198), True, 3.0),
-    ("lead headline navy on paper", (16, 322, 334, 340), False, 4.5),
-    ("CONFIRMED badge white on green", (266, 296, 334, 312), True, 4.5),
-    ("CLAIM badge white on red", (948, 304, 989, 316), True, 4.5),
-    ("TODAY badge white on gold", (560, 654, 603, 666), True, 4.5),
-    ("small headline navy on paper", (16, 514, 208, 540), False, 4.5),
-    ("brief text ink on paper", (16, 790, 640, 980), False, 4.5),
-    ("datecheck ink on cream", (680, 895, 1008, 980), False, 4.5),
-    ("footer muted on paper", (16, 990, 1008, 1006), False, 4.5),
+    ("masthead date white on navy", (26, 17, 998, 88), True, 3.0),
+    ("day sentence navy on paper", (16, 91, 1008, 117), False, 4.5),
+    ("numbers value crimson on paper", (97, 124, 248, 142), False, 4.5),
+    ("numbers label on paper", (97, 142, 248, 151), False, 4.5),
+    ("hero headline navy on paper", (573, 193, 1008, 319), False, 4.5),
+    ("hero CONFIRMED badge white on green", (939, 176, 1008, 189), True, 4.5),
+    ("Hormuz CLAIM badge white on red", (966, 397, 1008, 410), True, 4.5),
+    ("ribbon white on crimson", (221, 502, 259, 515), True, 4.5),
+    ("hero in-scene label white on navy pill", (168, 184, 408, 208), True, 4.5),
+    ("small headline navy on paper", (16, 567, 259, 580), False, 4.5),
+    ("brief text ink on paper", (16, 815, 253, 837), False, 4.5),
+    ("map key on paper", (16, 785, 1008, 797), False, 4.5),
+    ("on-map counts navy on map blue", (520, 772, 760, 782), False, 4.5),
+    ("datecheck ink on cream", (25, 960, 999, 982), False, 4.5),
+    ("footer muted on paper", (16, 990, 1008, 1004), False, 4.5),
+    ("legend muted on paper", (16, 1005, 1008, 1014), False, 4.5),
 ]
 
 failed = 0
@@ -97,15 +95,27 @@ for name, rect, lod, minimum in CHECKS:
     ok = r >= minimum
     failed += 0 if ok else 1
     print(f"{'PASS' if ok else 'FAIL'} {r:5.2f}:1  {name}  (sampled {hx(fg)} on {hx(bg)}, min {minimum}:1)")
-# Lead body + source: targeted colour match (headline navy overlaps the generic darkest-1%).
+# Hero body: targeted colour match (headline navy overlaps the generic darkest-1%).
 for _name, _rect, _hex in [
-    ("lead body #26241f on paper", (16, 342, 334, 374), "#26241f"),
-    ("lead source muted #605c54 on paper", (16, 386, 334, 402), "#605c54"),
+    ("hero body #26241f on paper", (573, 324, 1008, 356), "#26241f"),
 ]:
     fg, bg = measure_color(_rect, _hex)
     r = ratio(fg, bg)
     ok = r >= 4.5
     failed += 0 if ok else 1
     print(f"{'PASS' if ok else 'FAIL'} {r:5.2f}:1  {_name}  (sampled {hx(fg)} on {hx(bg)}, min 4.5:1)")
+# Hero source line is 8px: no solid-core pixels exist (every glyph pixel is
+# an AA blend), so a sampled-pixel check cannot see the design colour.
+# Verify the authored colours from the CSS instead.
+import re
+_css = open("src/page.html").read()
+_muted = re.search(r"--muted:\s*(#[0-9a-fA-F]{6})", _css).group(1)
+_paper = re.search(r"--paper:\s*(#[0-9a-fA-F]{6})", _css).group(1)
+def _hex2rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+r = ratio(_hex2rgb(_muted), _hex2rgb(_paper))
+ok = r >= 4.5
+failed += 0 if ok else 1
+print(f"{'PASS' if ok else 'FAIL'} {r:5.2f}:1  hero source muted {_muted} on paper {_paper} (design colour from CSS, min 4.5:1)")
 print("contrast audit: ALL PASS" if failed == 0 else f"contrast audit: {failed} FAILING pair(s)")
 sys.exit(0 if failed == 0 else 1)

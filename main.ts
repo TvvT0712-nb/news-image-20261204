@@ -1,4 +1,12 @@
-// news-image-20261204 v3 — "Sum up 4 December's world news in one image"
+// news-image-20261204 v5 — "Sum up 4 December's world news in one image"
+//
+// v5 revision (2026-12-05): one hero (Papua), two tier-2 cards (Kyiv,
+// Hormuz), 8 smalls with red ribbon figures, a full-width map with 11
+// numbered pins, 28 briefs in 4 columns — 39 stories total, all verified
+// for Dec-4-ness; ticker and timeline cut; masthead date 72px uniform
+// white; numbers strip with contrast pairs (+90k expected, EUR 304bn by
+// 2030); DATE CHECK names the edge cases (Gonzalez Dec 4 UTC, Kim dawn
+// Dec 4 Pyongyang, Sarov first reported Friday, Houthi coalition claim).
 //
 // The image is rendered from src/page.html: hand-written HTML + CSS +
 // inline-SVG scenes (a newspaper front page for Friday 4 December 2026),

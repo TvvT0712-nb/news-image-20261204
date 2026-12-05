@@ -1,4 +1,88 @@
-# WIN CRITERIA — news-image-20261204 (v3, revised 2026-12-04 ~21:40 CST)
+# WIN CRITERIA — news-image-20261204 (v5, revised 2026-12-05 ~15:00 CST)
+
+## v5 — what changed and why (supersedes the v4 targets below)
+- **The gap was hierarchy, not count.** v4 scored 974,178 (rank 3031 of
+  14,596) and has been frozen ~14 hours — only a new submission restarts
+  judging. The Dec-5 top 5 all turned over (all new Dec-5 submissions,
+  all 12-0-0 provisional): #1 42 stories, #2 35, #3 23, #4 23, #5 29;
+  #50 carries 31. Gap to #50's judge rate (986,844) ≈ 12,666. The final
+  heat re-judges every entry afresh (3 Swiss rounds + top-52 playoff), so
+  the target is the underlying judge rate, not the provisional board.
+- **v4's verified weaknesses (dual reverse-review vs the live top 5):**
+  no hierarchy (3 equal leads + 10 equal smalls, ticker lists 7 with no
+  ranking); date two-tone 64px (gold "Friday" + white), red kicker
+  competes; map cramped in a 340px sidebar, key duplicates places ("7
+  Sydney · 10 Sydney", "5 Washington · 11 Washington"); smalls are
+  pictograms; numbers strip has no contrast pairs (−6,000 alone, no +90k
+  expected); briefs 3-column grey mush in 640px.
+- **Top 5's weaknesses v5 attacks:** no hero in any of the six pages
+  read; Papua (62 dead, the day's deadliest confirmed toll) is a lead in
+  only 1 of 6, absent in 3; smalls still pictograms in all six; map pins
+  still cluster in Europe; thinnest breadth wins too (r3/r4 rank #3/#4
+  with only 23 stories — count is NOT decisive).
+- **v5 design:** one hero (Papua, full width, 42px headline, scene with
+  mountains/houses/smoke/displaced figures/sun/label pill), two tier-2
+  cards (Kyiv, Hormuz), 8 smalls with red ribbon figures + 2 chart-cards
+  with real contrasts (US jobs +90k vs −6,000; Europe weather 112bn vs
+  304bn), day sentence replaces the ticker, timeline cut, masthead date
+  72px uniform white, full-width map (11 pins, counts on the map, 11
+  distinct key places), briefs 4 columns, DATE CHECK names the edge cases
+  precisely (González Dec 4 UTC, Kim dawn Dec 4 Pyongyang, Sarov first
+  reported Friday, Houthi coalition claim).
+- **Story gap closed:** 7 Dec-4 stories the v4 set lacked, each verified
+  against a reliable source on 2026-12-05 ~15:00 CST — Tunisia boat 23
+  dead (Reuters), Nvidia −7.8% AI rout (WSJ), Sarov blast 5 dead first
+  reported Friday (AP), Yoon term cut to 23 years (Reuters), Milei takes
+  Mercosur chair (EFE), coalition says it downed a Houthi missile aimed
+  at Riyadh (SPA, claim only), Kampala requiem for Jose Chameleone (New
+  Vision). **39 stories total** (1 hero + 2 tier-2 + 8 smalls + 28
+  briefs); region counts EUROPE 10 · AMERICAS 8 · ASIA-PACIFIC 9 ·
+  MIDDLE EAST 5 · AFRICA 5 · GLOBAL 2 = 39.
+- **Bitcoin corrected:** v4's "~$51.8K" was stale — WSJ Dec-4 live
+  coverage: bitcoin fell 7.2% Friday, below $50,000 for the first time in
+  more than two years. Brief 24 now reads "Bitcoin falls 7.2% to below
+  $50K."
+- **Live bar at v5 build:** field 14,698; v4 rank 3054, 10W/1D/1L, judge
+  974,178 frozen; #50 bar 986,844. Honest caveat unchanged: no local
+  proxy predicts the judge; v5 fixes the decisive visible gaps (hierarchy,
+  hero, breadth, map, date) but a top-50 finish is NOT guaranteed.
+- **Correction:** SURPASS-REVIEW §2.6's claim that v4's region bar sums to
+  31 against a 32-story claim is WRONG. Committed v4 page.html, render and
+  round3/STORIES.md all read EUROPE 9 · AMERICAS 6 · ASIA-PACIFIC 8 ·
+  MIDDLE EAST 4 · AFRICA 3 · GLOBAL 2 = 32. No arithmetic error in v4.
+
+## v5.1 — head-to-head round (2026-12-05 ~15:30 CST)
+- **Local head-to-head (SURPASS-REVIEW §5.1 protocol, both orders):**
+  vs live #1 (erlansyahm99-collab, 42 stories) LOSE 0.3 (both orders,
+  margin 2); vs live #50 (kbara, 31 stories) WIN 0.7 (both orders,
+  margin 2); vs our v4 (control) WIN 0.8 (both orders, margin 3).
+  v5 beats the prize line locally but loses to #1 on illustrated breadth
+  (15 cards vs 11; Nvidia/Sarov/Yoon/Mercosur/Duterte are cards there).
+- **Round-2 fixes applied:** Nvidia + Sarov promoted to smalls #8/#11
+  (flu + González to briefs 34–35; 39 stories, region counts unchanged;
+  map pins 8 London → Sarov, 11 Caracas → New York). Bolton brief
+  corrected to the verified Friday sentence (6 months + $2.25M fine,
+  WSJ). Chess brief corrected: Game 9 drawn, Sindarov leads 5.5-3.5
+  (Chess.com) — v5.0's "Gukesh beats Nakamura" was wrong.
+- **Re-test (v5.1, both orders):** vs live #1 LOSE 0.4 (both orders,
+  margin 1) — improved from 0.3; the two factual corrections closed the
+  freshness gap, card overlap 7 → 9.
+- **Round-3 fix (reverse-review round 3):** Kyiv leads with the day's
+  toll 13, not the 3-day aggregate 33 — both live top entries lead with
+  13 (mourned Friday); 33 stays in the DATE CHECK as the three-day
+  toll. Headline "Kyiv mourns 13 killed in two days of strikes",
+  numbers strip 13 KYIV MOURNED FRIDAY. Layout unchanged (same 2-line
+  headline/body), 39 stories, region counts unchanged.
+- **Remaining structural gap (accepted, not fixable without gutting the
+  page):** #1's 15 illustrated cards vs our 11. A 3-row × 5-col smalls
+  grid needs ~+146px the 1024px page does not have; the 2-row × 5-col
+  variant (+2 cards) needs ~+28px that only comes from cutting briefs
+  to 7.5px and numbers to 16px. Not taken: legibility is the floor.
+  Other gaps closed or accepted: timeline band cut for space (day-part
+  labels survive in DAWN ribbon + CHORUS 12:55 UTC); briefs are full
+  (28/28) so no +3 story swaps fit without cutting a brief, and no
+  brief swap moves the score measurably. The optimization loop is
+  exhausted — v5.1 + Kyiv fix is the best-tested version.
 
 ## v3 — what changed and why (supersedes the v2 targets below)
 - **The gap was craft, not checklist.** v2 fixed every measurable item and

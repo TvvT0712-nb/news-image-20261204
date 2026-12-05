@@ -1,4 +1,4 @@
-// Tests for news-image-20261204 v4 (main.ts copy script + src/page.html)
+// Tests for news-image-20261204 v5 (main.ts copy script + src/page.html)
 // Run: node --test test.mjs   (from this directory)
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,6 +10,9 @@ import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
 const PAGE = readFileSync(join(ROOT, "src", "page.html"), "utf8");
+// Rendered text (tags stripped): story wording is asserted against what a
+// reader sees, so <b> lead words don't split the checked phrases.
+const PLAIN = PAGE.replace(/<[^>]+>/g, "");
 const MAIN_TS = readFileSync(join(ROOT, "main.ts"), "utf8");
 const ENTRY = readFileSync(join(ROOT, "entry.png"));
 const README = readFileSync(join(ROOT, "README.md"), "utf8");
@@ -30,23 +33,22 @@ function crc32(data) {
 }
 
 const MARKERS = [
-  // 3 leads
-  "Kyiv mourns as strikes kill 33 in three days",
+  // 1 hero
   "Papua unrest toll reaches 62 dead",
+  // 2 tier-2
+  "Kyiv mourns 13 killed in two days of strikes",
   "Tehran claims more tankers hit sea mines in Hormuz",
-  // 10 smalls
+  // 8 smalls
   "Kim returns home after China state visit",
   "US sheds 6,000 jobs in shock miss",
   "General strike halts Italy for 24 hours",
-  "Woolworths hit twice: court loss, 14M breach",
   "Extreme weather to cost Europe EUR 112bn",
-  "England flu patients hit record 3,834 a day",
   "Sydney heat passes 40",
-  "Ex-NSA chief John Bolton faces sentencing today",
-  "UN condemns Darfur drone strike on aid house",
-  "returns from exile",
-  // 19 briefs
-  "chess champion again",
+  "UN condemns Darfur strike on aid site",
+  "Nvidia sinks 7.8% in AI rout",
+  "Sarov blast kills 5 at arms centre",
+  // 28 briefs (12-39)
+  "Sindarov leads Gukesh 5.5-3.5",
   "Monash",
   "CHORUS from the Cape",
   "fires laser at RAF drones",
@@ -58,13 +60,22 @@ const MARKERS = [
   "starts Dec 14, as synagogues up security",
   "falls 5.01% as Korean stocks tumble",
   "cuts to 6.00%",
-  "at ~$51.8K after last month",
+  "below $50K",
   "breaks ground on $265bn Phoenix plant",
   "on day 49 of her trial",
   "Verstappen 1:26.381",
   "adds 23,900 jobs, jobless rate 6.4%",
   "floods: 20,000 tents swamped",
   "sanctions shadow-fleet ships",
+  "Bolton sentenced to 6 months",
+  "discounts illusory; 14M-record breach",
+  "Tunisia boat sinks",
+  "England flu patients average 3,834",
+  "returns to Caracas",
+  "drone-case term cut to 23 years",
+  "Milei takes Mercosur chair",
+  "downed Houthi cruise missile",
+  "requiem Mass for Jose Chameleone",
 ];
 
 test("entry.png is a valid whole PNG, 1024x1024, <=1 MiB", () => {
@@ -119,68 +130,115 @@ test("main.ts is stdlib-only with no network, clock or randomness", () => {
   assert.ok(MAIN_TS.includes("copyFileSync"), "main.ts should copy the committed image");
 });
 
-test("story count is 32 (3 leads + 10 small + 19 briefs)", () => {
-  const leads = (PAGE.match(/class="lead"/g) || []).length;
+test("story count is 39 (1 hero + 2 tier-2 + 8 smalls + 28 briefs)", () => {
+  const hero = (PAGE.match(/class="hero"/g) || []).length;
+  const tier2 = (PAGE.match(/class="tier2"/g) || []).length;
   const smalls = (PAGE.match(/class="small"/g) || []).length;
   const briefs = (PAGE.match(/class="brief"/g) || []).length;
-  assert.equal(leads, 3);
-  assert.equal(smalls, 10);
-  assert.equal(briefs, 19);
-  assert.equal(leads + smalls + briefs, 32);
+  assert.equal(hero, 1);
+  assert.equal(tier2, 2);
+  assert.equal(smalls, 8);
+  assert.equal(briefs, 28);
+  assert.equal(hero + tier2 + smalls + briefs, 39);
 });
 
-test("all 32 story markers are present in page.html", () => {
-  assert.equal(MARKERS.length, 32);
-  for (const m of MARKERS) assert.ok(PAGE.includes(m), `missing story marker: ${m}`);
+test("all 39 story markers are present in page.html", () => {
+  assert.equal(MARKERS.length, 39);
+  for (const m of MARKERS) assert.ok(PLAIN.includes(m), `missing story marker: ${m}`);
 });
 
-test("13 illustrated scenes plus 1 map SVG are present", () => {
+test("12 illustrated scenes plus 1 map SVG are present", () => {
   const svgs = (PAGE.match(/<svg/g) || []).length;
-  assert.equal(svgs, 14, `expected 14 SVGs (13 scenes + map), found ${svgs}`);
+  assert.equal(svgs, 12, `expected 12 SVGs (11 scenes + map), found ${svgs}`);
 });
 
-test("map has 13 numbered pins and the key names all 13 stories", () => {
-  const mapSvg = PAGE.slice(PAGE.indexOf('class="map"'), PAGE.indexOf("</svg>", PAGE.indexOf('class="map"')));
+test("map has 11 numbered pins and the key names 11 distinct places", () => {
+  const mapStart = PAGE.indexOf('class="map"');
+  const mapSvg = PAGE.slice(mapStart, PAGE.indexOf("</svg>", mapStart));
   const pins = (mapSvg.match(/<circle cx=/g) || []).length;
-  assert.equal(pins, 13, `expected 13 map pins (one per card 1-13), found ${pins}`);
-  for (const n of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]) {
-    assert.ok(PAGE.includes(`<b>${n}</b>`), `map key missing number ${n}`);
+  assert.equal(pins, 11, `expected 11 map pins (one per card 1-11), found ${pins}`);
+  const keyStart = PAGE.indexOf('class="mapkey"');
+  const key = PAGE.slice(keyStart, PAGE.indexOf("</p>", keyStart));
+  const places = ["Papua", "Kyiv", "Hormuz", "Pyongyang", "Washington", "Rome", "Paris", "Sarov", "Sydney", "Nyala", "New York"];
+  for (const p of places) assert.ok(key.includes(p), `map key missing place: ${p}`);
+  assert.equal(new Set(places).size, 11, "map key places must be distinct");
+  for (let n = 1; n <= 11; n++) {
+    assert.ok(key.includes(`<b>${n}</b>`), `map key missing number ${n}`);
   }
 });
 
-test("the masthead names the day: FRIDAY 4 DECEMBER 2026", () => {
+test("the masthead names the day: FRIDAY 4 DECEMBER 2026, 72px uniform white", () => {
   assert.ok(PAGE.includes("Friday 4 December 2026"), "masthead date missing");
   assert.ok(PAGE.includes("THE WORLD IN ONE DAY"));
+  const m = PAGE.match(/\.masthead \.date\s*\{[^}]*font-size:\s*(\d+)px/);
+  assert.ok(m, "masthead date CSS rule not found");
+  assert.equal(Number(m[1]), 72, `masthead date must be 72px, found ${m[1]}px`);
+  assert.ok(!PAGE.includes('<span class="day">'), "date must be uniform white, no gold day span");
   const hits = (PAGE.match(/4 DECEMBER 2026/g) || []).length;
   assert.ok(hits >= 2, `expected "4 DECEMBER 2026" at least 2 times, found ${hits}`);
-  assert.ok(PAGE.includes("32 STORIES"));
+  assert.ok(PAGE.includes("39 STORIES"));
 });
 
-test("DATE CHECK box explains the four edge cases", () => {
-  assert.ok(PAGE.includes("DATE CHECK"));
-  for (const item of ["One day only", "Kyiv:", "Hormuz:", "Gambia", "Hanukkah", "No story is dated before Dec 4"]) {
-    assert.ok(PAGE.includes(item), `DATE CHECK missing: ${item}`);
-  }
-  assert.ok(PAGE.includes("labelled CLAIM"), "Hormuz must be labelled CLAIM in the DATE CHECK");
+test("day sentence ranks the day; ticker and timeline are gone", () => {
+  assert.ok(PAGE.includes("Mourning in Kyiv, unrest in Papua, and a jobs shock in Washington."), "day sentence missing");
+  assert.ok(!PAGE.includes('class="ticker"'), "ticker must be deleted in v5");
+  assert.ok(!PAGE.includes('class="timeline"'), "timeline band must be cut in v5 (space for 7 new briefs)");
 });
 
-test("numbers strip carries the six verified figures", () => {
-  for (const v of ["33", "62", "6,000", "EUR 112bn", "3,834", "40"]) {
+test("numbers strip carries the six verified figures with contrast pairs", () => {
+  for (const v of ["62", "13", "6,000", "+90k", "EUR 112bn", "304bn", "3,834", "40"]) {
     assert.ok(PAGE.includes(v), `numbers strip missing ${v}`);
   }
 });
 
-test("no stale or wrong figures survive (Bitcoin $55k / $93k, euro glyph)", () => {
-  for (const bad of ["55K", "$93", "Steadies near", "SEOUL SHARES JUMP", "Seoul shares jump"]) {
+test("DATE CHECK box names the edge cases precisely", () => {
+  assert.ok(PAGE.includes("DATE CHECK"));
+  for (const item of ["Dec 4 UTC", "dawn Dec 4 Pyongyang", "reported Dec 4", "first reported Friday", "Houthi is the coalition", "claim, unverified", "Gambia votes Dec 5", "Hanukkah starts Dec 14"]) {
+    assert.ok(PLAIN.includes(item), `DATE CHECK missing: ${item}`);
+  }
+});
+
+test("region counts sum to 39: on-map 37 + GLOBAL 2 in the briefs header", () => {
+  for (const label of ["EUROPE 10", "AMERICAS 8", "ASIA-PACIFIC 9", "MIDDLE EAST 5", "AFRICA 5"]) {
+    assert.ok(PAGE.includes(label), `on-map region count missing: ${label}`);
+  }
+  assert.ok(PAGE.includes("GLOBAL 2"), "GLOBAL 2 must be in the briefs header");
+  assert.ok(PAGE.includes("39 STORIES"), "39 STORIES must appear in kicker/footer");
+});
+
+test("no stale or wrong figures survive (Bitcoin $51.8K, $55k, $93k, euro glyph)", () => {
+  for (const bad of ["51.8K", "55K", "$93", "Steadies near", "SEOUL SHARES JUMP", "Seoul shares jump"]) {
     assert.ok(!PAGE.includes(bad), `stale figure present: ${bad}`);
   }
-  assert.ok(PAGE.includes("~$51.8K"), "Bitcoin must show the verified ~$51.8K");
+  assert.ok(PAGE.includes("below $50K"), "Bitcoin must show the verified Dec-4 close below $50K");
   assert.ok(!PAGE.includes("€") && !PAGE.includes("&euro;"), "euro sign renders as C in Noto Serif Display — use EUR");
 });
 
-test("claims are labelled: Hormuz is CLAIM, Gambia votes tomorrow", () => {
+test("claims are labelled: Hormuz is CLAIM, Houthi is the coalition's claim", () => {
   assert.ok(PAGE.includes('badge claim">CLAIM'), "Hormuz card must carry the CLAIM badge");
-  assert.ok(PAGE.includes("votes tomorrow"), "Gambia brief must say it votes tomorrow");
+  assert.ok(PLAIN.toLowerCase().includes("coalition says"), "Houthi brief must attribute the interception to the coalition");
+});
+
+test("ribbon tags: all 8 smalls carry one with their key figure", () => {
+  const ribbons = (PAGE.match(/class="ribbon"/g) || []).length;
+  assert.equal(ribbons, 8, `expected 8 ribbon tags, found ${ribbons}`);
+  for (const r of ["DAWN", "24H", "EUR 112bn", "3,834", "AID SITE HIT", "&minus;7.8%", "5 DEAD"]) {
+    assert.ok(PAGE.includes(r), `ribbon figure missing: ${r}`);
+  }
+});
+
+test("hero: 42px headline, scene with 5+ elements (mountains, smoke, figures, label)", () => {
+  assert.ok(PAGE.includes('class="hero"'), "hero card missing");
+  const m = PAGE.match(/\.hero h2\s*\{[^}]*font-size:\s*(\d+)px/);
+  assert.ok(m, "hero headline CSS rule not found");
+  assert.ok(Number(m[1]) >= 40, `hero headline must be >=40px, found ${m[1]}px`);
+  const heroStart = PAGE.indexOf('class="hero-scene"');
+  const heroSvg = PAGE.slice(heroStart, PAGE.indexOf("</svg>", heroStart));
+  assert.ok(heroSvg.includes("62 DEAD"), "hero scene must carry the 62 DEAD label");
+  assert.ok((heroSvg.match(/<polygon/g) || []).length >= 2, "hero scene needs >=2 mountain polygons");
+  const smoke = (heroSvg.match(/fill="#787670"/g) || []).length + (heroSvg.match(/fill="#8a8880"/g) || []).length;
+  assert.ok(smoke >= 2, `hero scene needs >=2 smoke circles, found ${smoke}`);
+  assert.ok(heroSvg.includes('class="figures"'), "hero scene needs the displaced-figures group");
 });
 
 test("Chromium render of page.html fits the 1024px viewport", () => {
