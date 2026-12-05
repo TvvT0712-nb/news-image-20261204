@@ -1,4 +1,4 @@
-// Tests for news-image-20261204 v5 (main.ts copy script + src/page.html)
+// Tests for news-image-20261204 v6 (main.ts copy script + src/page.html)
 // Run: node --test test.mjs   (from this directory)
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -34,11 +34,11 @@ function crc32(data) {
 
 const MARKERS = [
   // 1 hero
-  "Papua unrest toll reaches 62 dead",
+  "Papua toll reaches 62 dead, police say",
   // 2 tier-2
   "Kyiv mourns 13 killed in two days of strikes",
   "Tehran claims more tankers hit sea mines in Hormuz",
-  // 8 smalls
+  // 12 smalls
   "Kim returns home after China state visit",
   "US sheds 6,000 jobs in shock miss",
   "General strike halts Italy for 24 hours",
@@ -47,8 +47,11 @@ const MARKERS = [
   "UN condemns Darfur strike on aid site",
   "Nvidia sinks 7.8% in AI rout",
   "Sarov blast kills 5 at arms centre",
-  // 28 briefs (12-39)
-  "Sindarov leads Gukesh 5.5-3.5",
+  "India hikes rates to 6.00% in 50bp surprise",
+  "Yoon&rsquo;s term cut to 23 years on appeal",
+  "Mercosur chair passes to Milei",
+  "Game 9 drawn; Sindarov leads 5.5-3.5",
+  // 24 briefs (16-39)
   "Monash",
   "CHORUS from the Cape",
   "fires laser at RAF drones",
@@ -59,7 +62,6 @@ const MARKERS = [
   "votes tomorrow in a close race",
   "starts Dec 14, as synagogues up security",
   "falls 5.01% as Korean stocks tumble",
-  "cuts to 6.00%",
   "below $50K",
   "breaks ground on $265bn Phoenix plant",
   "on day 49 of her trial",
@@ -72,8 +74,6 @@ const MARKERS = [
   "Tunisia boat sinks",
   "England flu patients average 3,834",
   "returns to Caracas",
-  "drone-case term cut to 23 years",
-  "Milei takes Mercosur chair",
   "downed Houthi cruise missile",
   "requiem Mass for Jose Chameleone",
 ];
@@ -130,15 +130,15 @@ test("main.ts is stdlib-only with no network, clock or randomness", () => {
   assert.ok(MAIN_TS.includes("copyFileSync"), "main.ts should copy the committed image");
 });
 
-test("story count is 39 (1 hero + 2 tier-2 + 8 smalls + 28 briefs)", () => {
+test("story count is 39 (1 hero + 2 tier-2 + 12 smalls + 24 briefs)", () => {
   const hero = (PAGE.match(/class="hero"/g) || []).length;
   const tier2 = (PAGE.match(/class="tier2"/g) || []).length;
   const smalls = (PAGE.match(/class="small"/g) || []).length;
   const briefs = (PAGE.match(/class="brief"/g) || []).length;
   assert.equal(hero, 1);
   assert.equal(tier2, 2);
-  assert.equal(smalls, 8);
-  assert.equal(briefs, 28);
+  assert.equal(smalls, 12);
+  assert.equal(briefs, 24);
   assert.equal(hero + tier2 + smalls + briefs, 39);
 });
 
@@ -147,22 +147,22 @@ test("all 39 story markers are present in page.html", () => {
   for (const m of MARKERS) assert.ok(PLAIN.includes(m), `missing story marker: ${m}`);
 });
 
-test("12 illustrated scenes plus 1 map SVG are present", () => {
+test("16 illustrated scenes plus 1 map SVG are present", () => {
   const svgs = (PAGE.match(/<svg/g) || []).length;
-  assert.equal(svgs, 12, `expected 12 SVGs (11 scenes + map), found ${svgs}`);
+  assert.equal(svgs, 16, `expected 16 SVGs (15 scenes + map), found ${svgs}`);
 });
 
-test("map has 11 numbered pins and the key names 11 distinct places", () => {
+test("map has 15 numbered pins and the key names 15 distinct places", () => {
   const mapStart = PAGE.indexOf('class="map"');
   const mapSvg = PAGE.slice(mapStart, PAGE.indexOf("</svg>", mapStart));
   const pins = (mapSvg.match(/<circle cx=/g) || []).length;
-  assert.equal(pins, 11, `expected 11 map pins (one per card 1-11), found ${pins}`);
+  assert.equal(pins, 15, `expected 15 map pins (one per card 1-15), found ${pins}`);
   const keyStart = PAGE.indexOf('class="mapkey"');
   const key = PAGE.slice(keyStart, PAGE.indexOf("</p>", keyStart));
-  const places = ["Papua", "Kyiv", "Hormuz", "Pyongyang", "Washington", "Rome", "Paris", "Sarov", "Sydney", "Nyala", "New York"];
+  const places = ["Papua", "Kyiv", "Hormuz", "Pyongyang", "Washington", "Rome", "Paris", "Sarov", "Sydney", "Nyala", "New York", "Mumbai", "Seoul", "Montevideo", "Geneva"];
   for (const p of places) assert.ok(key.includes(p), `map key missing place: ${p}`);
-  assert.equal(new Set(places).size, 11, "map key places must be distinct");
-  for (let n = 1; n <= 11; n++) {
+  assert.equal(new Set(places).size, 15, "map key places must be distinct");
+  for (let n = 1; n <= 15; n++) {
     assert.ok(key.includes(`<b>${n}</b>`), `map key missing number ${n}`);
   }
 });
@@ -186,9 +186,13 @@ test("day sentence ranks the day; ticker and timeline are gone", () => {
 });
 
 test("numbers strip carries the six verified figures with contrast pairs", () => {
-  for (const v of ["62", "13", "6,000", "+90k", "EUR 112bn", "304bn", "3,834", "40"]) {
+  for (const v of ["62", "13", "6,000", "+90k", "EUR 112bn", "304bn", "6.00%", "+50bp", "40"]) {
     assert.ok(PAGE.includes(v), `numbers strip missing ${v}`);
   }
+  const stripStart = PAGE.indexOf('class="numbers"');
+  const strip = PAGE.slice(stripStart, PAGE.indexOf("<!-- ============ HERO", stripStart));
+  assert.ok(strip.includes("6.00%"), "numbers strip itself must carry the RBI 6.00% figure");
+  assert.ok(!strip.includes("3,834"), "flu 3,834 must leave the numbers strip in v6 (RBI 6.00% takes its slot)");
 });
 
 test("DATE CHECK box names the edge cases precisely", () => {
@@ -206,8 +210,8 @@ test("region counts sum to 39: on-map 37 + GLOBAL 2 in the briefs header", () =>
   assert.ok(PAGE.includes("39 STORIES"), "39 STORIES must appear in kicker/footer");
 });
 
-test("no stale or wrong figures survive (Bitcoin $51.8K, $55k, $93k, euro glyph)", () => {
-  for (const bad of ["51.8K", "55K", "$93", "Steadies near", "SEOUL SHARES JUMP", "Seoul shares jump"]) {
+test("no stale or wrong figures survive (Bitcoin $51.8K, $55k, $93k, euro glyph, RBI cuts)", () => {
+  for (const bad of ["51.8K", "55K", "$93", "Steadies near", "SEOUL SHARES JUMP", "Seoul shares jump", "cuts to 6.00%", "RBI cuts"]) {
     assert.ok(!PAGE.includes(bad), `stale figure present: ${bad}`);
   }
   assert.ok(PAGE.includes("below $50K"), "Bitcoin must show the verified Dec-4 close below $50K");
@@ -219,19 +223,19 @@ test("claims are labelled: Hormuz is CLAIM, Houthi is the coalition's claim", ()
   assert.ok(PLAIN.toLowerCase().includes("coalition says"), "Houthi brief must attribute the interception to the coalition");
 });
 
-test("ribbon tags: all 8 smalls carry one with their key figure", () => {
+test("ribbon tags: all 12 smalls carry one with their key figure", () => {
   const ribbons = (PAGE.match(/class="ribbon"/g) || []).length;
-  assert.equal(ribbons, 8, `expected 8 ribbon tags, found ${ribbons}`);
-  for (const r of ["DAWN", "24H", "EUR 112bn", "3,834", "AID SITE HIT", "&minus;7.8%", "5 DEAD"]) {
+  assert.equal(ribbons, 12, `expected 12 ribbon tags, found ${ribbons}`);
+  for (const r of ["DAWN", "&minus;6,000", "24H", "EUR 112bn", "&minus;7.8%", "40&deg;C", "AID SITE HIT", "5 DEAD", "+50bp", "30 &rarr; 23 YRS", "NEW CHAIR", "5&frac12;&ndash;3&frac12;"]) {
     assert.ok(PAGE.includes(r), `ribbon figure missing: ${r}`);
   }
 });
 
-test("hero: 42px headline, scene with 5+ elements (mountains, smoke, figures, label)", () => {
+test("hero: 36px two-line headline, scene with 5+ elements (mountains, smoke, figures, label)", () => {
   assert.ok(PAGE.includes('class="hero"'), "hero card missing");
   const m = PAGE.match(/\.hero h2\s*\{[^}]*font-size:\s*(\d+)px/);
   assert.ok(m, "hero headline CSS rule not found");
-  assert.ok(Number(m[1]) >= 40, `hero headline must be >=40px, found ${m[1]}px`);
+  assert.equal(Number(m[1]), 36, `hero headline must be 36px in v6, found ${m[1]}px`);
   const heroStart = PAGE.indexOf('class="hero-scene"');
   const heroSvg = PAGE.slice(heroStart, PAGE.indexOf("</svg>", heroStart));
   assert.ok(heroSvg.includes("62 DEAD"), "hero scene must carry the 62 DEAD label");

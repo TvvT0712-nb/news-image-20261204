@@ -68,24 +68,25 @@ def measure_color(rect, target_hex, tol=30):
 
 
 # [name, rect, light_on_dark, min ratio]
-# Rects measured from the v5 render (2026-12-05) via a DOM probe.
+# Rects measured from the v6 render (2026-12-05) via a DOM probe.
 CHECKS = [
-    ("masthead date white on navy", (26, 17, 998, 88), True, 3.0),
-    ("day sentence navy on paper", (16, 91, 1008, 117), False, 4.5),
-    ("numbers value crimson on paper", (97, 124, 248, 142), False, 4.5),
-    ("numbers label on paper", (97, 142, 248, 151), False, 4.5),
-    ("hero headline navy on paper", (573, 193, 1008, 319), False, 4.5),
-    ("hero CONFIRMED badge white on green", (939, 176, 1008, 189), True, 4.5),
-    ("Hormuz CLAIM badge white on red", (966, 397, 1008, 410), True, 4.5),
-    ("ribbon white on crimson", (221, 502, 259, 515), True, 4.5),
-    ("hero in-scene label white on navy pill", (168, 184, 408, 208), True, 4.5),
-    ("small headline navy on paper", (16, 567, 259, 580), False, 4.5),
-    ("brief text ink on paper", (16, 815, 253, 837), False, 4.5),
-    ("map key on paper", (16, 785, 1008, 797), False, 4.5),
-    ("on-map counts navy on map blue", (520, 772, 760, 782), False, 4.5),
-    ("datecheck ink on cream", (25, 960, 999, 982), False, 4.5),
-    ("footer muted on paper", (16, 990, 1008, 1004), False, 4.5),
-    ("legend muted on paper", (16, 1005, 1008, 1014), False, 4.5),
+    ("masthead date white on navy", (26, 16, 998, 87), True, 3.0),
+    ("day sentence navy on paper", (16, 89, 1008, 115), False, 4.5),
+    ("numbers value crimson on paper", (97, 121, 248, 139), False, 4.5),
+    ("numbers label on paper", (97, 139, 248, 148), False, 4.5),
+    ("hero headline navy on paper", (573, 189, 1008, 264), False, 4.5),
+    ("hero CONFIRMED badge white on green", (939, 172, 1008, 185), True, 4.5),
+    ("Hormuz CLAIM badge white on red", (966, 342, 1008, 355), True, 4.5),
+    ("ribbon white on crimson", (221, 440, 259, 453), True, 4.5),
+    ("hero in-scene label white on navy pill", (168, 178, 408, 202), True, 4.5),
+    ("small headline navy on paper", (16, 499, 259, 510), False, 4.5),
+    ("brief text ink on paper", (16, 830, 253, 852), False, 4.5),
+    ("map key on paper", (16, 803, 1008, 813), False, 4.5),
+    ("on-map counts navy on map blue", (536, 794, 813, 801), False, 4.5),
+    ("datecheck ink on cream", (25, 970, 999, 992), False, 4.5),
+    ("footer muted on paper", (16, 998, 1008, 1011), False, 4.5),
+    ("legend muted on paper", (16, 1011, 1008, 1020), False, 4.5),
+    ("RBI 6.00% white on navy", (54, 644, 108, 666), True, 4.5),
 ]
 
 failed = 0
@@ -97,7 +98,7 @@ for name, rect, lod, minimum in CHECKS:
     print(f"{'PASS' if ok else 'FAIL'} {r:5.2f}:1  {name}  (sampled {hx(fg)} on {hx(bg)}, min {minimum}:1)")
 # Hero body: targeted colour match (headline navy overlaps the generic darkest-1%).
 for _name, _rect, _hex in [
-    ("hero body #26241f on paper", (573, 324, 1008, 356), "#26241f"),
+    ("hero body #26241f on paper", (573, 269, 1008, 302), "#26241f"),
 ]:
     fg, bg = measure_color(_rect, _hex)
     r = ratio(fg, bg)

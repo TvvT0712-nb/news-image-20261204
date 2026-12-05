@@ -1,4 +1,35 @@
-# WIN CRITERIA — news-image-20261204 (v5, revised 2026-12-05 ~15:00 CST)
+# WIN CRITERIA — news-image-20261204 (v6, revised 2026-12-05 ~16:30 CST)
+
+## v6 — what changed and why (supersedes the v5.1 targets below)
+- **The "structural gap" was not structural.** v5.1 lost to live #1
+  locally (0.4, margin 1) on illustrated breadth (15 cards vs 11) and
+  the notes called it unfixable without gutting the page. The v6
+  reverse-review proved the hero is TEXT-driven (~210px: 40px headline
+  x 3 lines), not scene-driven: shortening the headline to 2 lines at
+  36px ("Papua toll reaches 62 dead, police say") and the scene to
+  160px frees ~50px; with a tier-2 body trim, 38px small scenes,
+  6-row briefs and tightened gaps, the third smalls row (~102px) is
+  paid for with NO font size cut anywhere (smallest stays 7.5px).
+- **15 illustrated cards: 1 hero + 2 tier-2 + 12 smalls (3 rows x 4).**
+  Matches #1's breadth while KEEPING the hero none of the top 5 has.
+  Promotions: RBI, Yoon, Mercosur, Chess (briefs -> smalls #12-#15);
+  briefs 28 -> 24, renumbered 16-39; 39 stories and region counts
+  unchanged; map pins 11 -> 15 (Mumbai, Seoul, Montevideo, Geneva).
+- **RBI factual correction (verified against 7 sources):** v5.1's brief
+  said "RBI cuts to 6.00%" — WRONG. The RBI RAISED its repo rate 50bp
+  to 6.00% from 5.50% on Dec 4 (5-1 MPC vote; surprise vs +25bp
+  expected; CPI 6.09% above the 6% tolerance; growth forecast 7.5%).
+  Numbers strip swaps flu 3,834 for RBI 6.00% +50bp (4 of the top 5
+  strips carry 6.00%).
+- **Live bar at v6 build:** field 15,247; v5.1 rank 887, 12-0-0
+  provisional; top 5 unchanged (erlansyahm99-collab 42, mals620 35,
+  bjh33396fan-hash 23, budhiapr 23, cinder-vale 29 — all 12-0-0);
+  #50 now masbrohdiok (37 stories). Gap to top 50: ~837 places.
+  Honest caveat unchanged: no local proxy predicts the judge; v6
+  closes the decisive visible gap (illustrated breadth) plus a live
+  factual error, but a top-50 finish is NOT guaranteed.
+- **Baseline:** v5.1 scrollHeight was EXACTLY 1024 (zero slack); v6
+  fits at exactly 1024 after the budget above.
 
 ## v5 — what changed and why (supersedes the v4 targets below)
 - **The gap was hierarchy, not count.** v4 scored 974,178 (rank 3031 of
